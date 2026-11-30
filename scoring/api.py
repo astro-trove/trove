@@ -22,7 +22,7 @@ def _recursive_nan_clean(obj):
 def _compute_scores(ecs):
     # calculate the final scores, sorted by decreasing score, and return
     # Add agn scoring potentially here
-    ecs_with_scores = get_event_candidate_scores(ecs)
+    ecs_with_scores = get_event_candidate_scores(ecs, include_subscores=True)
 
     return _recursive_nan_clean(
         [
@@ -42,6 +42,7 @@ def _compute_scores(ecs):
                     "event_type": ec.nonlocalizedevent.event_type
                 },
                 "score": ec.score,
+                "subscores": ec.subscores,
             }
             for ec in ecs_with_scores
         ]
