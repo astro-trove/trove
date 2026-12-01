@@ -300,3 +300,8 @@ def treasuremap_url_from_pk(pk):
 @register.filter
 def hermes_url_from_pk(pk):
     return NonLocalizedEvent.objects.get(pk=pk).hermes_url
+
+@register.filter
+def gcn_url_from_pk(pk):
+    event_id = event_id_from_pk(pk)
+    return f"https://gcn.nasa.gov/circulars/events/ligovirgokagra-{event_id.lower()}/"
