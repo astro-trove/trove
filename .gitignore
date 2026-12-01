@@ -33,4 +33,5 @@ trove.egg-info/
 .claude/
 *.json
 !scoring/em_models/*.json
+!.zenodo.json
 .dustmapsrc
