@@ -274,10 +274,15 @@ class Command(BaseCommand):
                 """
                 --STEP 4: add all other unmatched TNS transients to the targets table (removing duplicate names)
                 INSERT INTO tom_targets_basetarget (name, type, created, modified, permissions, ra, dec, epoch, scheme, shared_by, shared_from)
-                SELECT CONCAT(name_prefix, name), 'SIDEREAL', NOW(), NOW(), 'PUBLIC', ra, declination, 2000, '', '', ''
-                FROM tns_q3c
-                WHERE name_prefix != 'FRB'
-                      AND name != '2023hzc' AND name != '2026pmf' -- skip duplicates in the TNS: AT2016jlf, AT2026pme
+                SELECT CONCAT(tns.name_prefix, tns.name), 'SIDEREAL', NOW(), NOW(), 'PUBLIC', tns.ra, tns.declination, 2000, '', '', ''
+                FROM tns_q3c AS tns
+                WHERE tns.name_prefix != 'FRB'
+                      AND tns.name != '2023hzc' AND tns.name != '2026pmf' -- skip duplicates in the TNS: AT2016jlf, AT2026pme
+                      -- skip existing names up front: ON CONFLICT alone still consumes a sequence value per row
+                      AND NOT EXISTS (
+                          SELECT 1 FROM tom_targets_basetarget AS bt
+                          WHERE bt.name = CONCAT(tns.name_prefix, tns.name)
+                      )
                 ON CONFLICT (name) DO NOTHING
                 RETURNING id;
                 """
@@ -372,10 +377,6 @@ class Command(BaseCommand):
                 lookback_days_nle=lookback_days_nle,
                 first_det_min=first_det_min,
                 first_det_max=first_det_max,
-                # then only vet if there is new photometry and no updates to this target
-                skip_vet_if_no_new_phot=(
-                    trove_target.basetarget_ptr_id not in new_or_updated
-                ),
                 use_async_mpc=True,
             )
             single_vetting_time = time.time() - single_vetting_start

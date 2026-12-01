@@ -35,6 +35,7 @@ Candidates for {{ request.GET.nonlocalizedevent|event_id_from_pk }}
 {% if request.GET.nonlocalizedevent|event_type_from_pk  == "GW" %}
     <a href="{{ request.GET.nonlocalizedevent|gracedb_url_from_pk }}" target="_blank"><img src="https://gracedb.ligo.org/static/images/favicon.png" alt="GraceDB" title="GraceDB" class="icon" /></a>
     <a href="{{ request.GET.nonlocalizedevent|treasuremap_url_from_pk }}" target="_blank"><img src="https://treasuremap.space/gwtm_logo.png" alt="Gravitational Wave Treasure Map" title="Gravitational Wave Treasure Map" class="icon" /></a>
+    <a href="{{ request.GET.nonlocalizedevent|gcn_url_from_pk }}" target="_blank"><img src="https://gcn.nasa.gov/_static/app/_assets/logo-4EAIQNUK.svg" alt="GCN" title="GCN" class="icon" /></a>
 {% endif %}
 </h1>
 {% nonlocalizedevent_details %}
