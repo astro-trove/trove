@@ -82,7 +82,11 @@ def clean_host_df(host_df: pd.DataFrame) -> pd.DataFrame:
     if not len(host_df):
         return host_df
 
-    z = pd.to_numeric(host_df.z, errors="coerce")
+    try:
+        z = pd.to_numeric(host_df.z, errors="coerce")
+    except AttributeError: # if there is no z column
+        host_df["z"] = np.nan
+        z = pd.to_numeric(host_df.z, errors="coerce")
     host_df = host_df[~z.isin(Z_BAD_VALUES)]
 
     for col in ("lumdist", "Dist"):
