@@ -45,7 +45,7 @@ sphinx_design==0.7.0
 sphinxcontrib-extdevhelper-kasane==0.2.1
 sphinx-new-tab-link==0.8.2
 SQLAlchemy==2.0.50
-tomtoolkit @ git+https://github.com/noahfranz13/tom_base.git@detach-atlas-fp-submit-from-data-processing
+tomtoolkit @ git+https://github.com/tomtoolkit/tom_base.git@f4dc5c9
 tom-alertstreams==1.3.0
 tom-nonlocalizedevents @ git+https://github.com/TOMToolkit/tom_nonlocalizedevents.git@1.0.0
 whitenoise==6.12.0
