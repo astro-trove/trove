@@ -1,6 +1,6 @@
 {
   "title": "A Tool for Rapid Object Vetting and Examination (TROVE)",
-  "description": "TROVE (the Tool for Rapid Object Vetting and Examination) is a web application and application programming interface (API) designed for real-time object vetting of new transients for optimizing follow-up of poorly localized astronomical events. ee the github at https://github.com/astro-trove/.",
+  "description": "TROVE (the Tool for Rapid Object Vetting and Examination) is a web application and application programming interface (API) designed for real-time object vetting of new transients for optimizing follow-up of poorly localized astronomical events. See the github at https://github.com/astro-trove/.",
   "creators": [
     {
 	"name": "Noah Franz",
@@ -20,12 +20,12 @@
     {
 	"name": "Shivam Panda",
 	"affiliation": "Center for Interdisciplinary Exploration and Research in Astrophysics",
-	"orcid": "0009-0000-5597-998X",
+	"orcid": "0009-0000-5597-998X"
     },
     {
 	"name": "Charles D. Kilpatrick",
 	"affiliation": "Center for Interdisciplinary Exploration and Research in Astrophysics",
-	"orcid": "0000-0002-5740-7747",
+	"orcid": "0000-0002-5740-7747"
     },
     {
 	"name": "Jillian Rastinejad",
@@ -36,9 +36,9 @@
 	"name": "Manisha Shrestha",
 	"affiliation": "Monash University",
 	"orcid": "0000-0002-4022-1874"
-    },
+    }
   ],
-  "license": "GPL 3.0",
+  "license": "GPL-3.0-or-later",
   "upload_type": "software",
   "access_right": "open"
 }

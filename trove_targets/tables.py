@@ -39,6 +39,11 @@ class TroveTargetTable(HTMXTable):
     first_detection = tables.Column(verbose_name="First Detection")
     associated_events = _EventIDListColumn(verbose_name="Associated Events")
 
+    def __init__(self, *args, visible_columns=None, **kwargs):
+        # tom_base's TargetListView passes visible_columns for its column picker;
+        # Trove uses a fixed column set, so ignore it.
+        super().__init__(*args, **kwargs)
+
     def render_first_detection(self, value):
         if value is None:
             return "—"
