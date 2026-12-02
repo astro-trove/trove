@@ -29,7 +29,15 @@
 			       title="Gravitational Wave Treasure Map"
 			       class="icon"
 			       />
-	</a>
+    </a>
+    <a
+      href="{{ nle.pk|gcn_url_from_pk }}"
+      target="_blank"><img src="https://gcn.nasa.gov/_static/app/_assets/logo-4EAIQNUK.svg"
+                  alt="GCN"
+                  title="GCN"
+                  class="icon"
+                  />
+    </a>
       </td>
       <td title="Most Likely Classification">
         {{ nle.sequences.last.details | get_most_likely_class | truncate }}

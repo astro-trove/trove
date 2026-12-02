@@ -11,7 +11,8 @@
     its preliminary notice.<br>
     <span style="font-size:1.1em">&#x274c;</span> &mdash; Retracted: LVK has withdrawn the alert.<br>
     <strong>1/FAR</strong> &mdash; Inverse False Alarm Rate. Higher means rarer, so less likely
-    to be noise.
+    to be noise.<br><br>
+    Note: Some events have been ingested with their GWTC name (e.g., GW170817 and GW190814). Select Alert Type = All or GWTC to include them in this list.
   </div>
 </div>
 <div class="row">
@@ -75,6 +76,7 @@
         <td title="External Links">
           <a href="{{ event.gracedb_url }}" target="_blank"><img src="https://gracedb.ligo.org/static/images/favicon.png" alt="GraceDB" title="GraceDB" class="icon" /></a>
           <a href="{{ event.treasuremap_url }}" target="_blank"><img src="https://treasuremap.space/gwtm_logo.png" alt="Gravitational Wave Treasure Map" title="Gravitational Wave Treasure Map" class="icon" /></a>
+          <a href="{{ event.id|gcn_url_from_pk }}" target="_blank"><img src="https://gcn.nasa.gov/_static/app/_assets/logo-4EAIQNUK.svg" alt="GCN" title="GCN" class="icon" /></a>
         </td>
       </tr>
       {% endwith %}
