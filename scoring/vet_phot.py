@@ -778,14 +778,11 @@ def find_public_phot(
     )
     if fp_sig_dets.exists():
         latest_det = fp_sig_dets.latest()
-    else:
-        return created_new_tns_phot
-    
-    if latest_det.brightness > settings.ATLAS_FORCEDPHOT_LIMITINGMAG:
-        logger.info("Skipping ATLAS FP query as latest >5sigma detection "
-                    f"{latest_det.brightness:.2f} ± {latest_det.brightness_error:.2f} "
-                    "suggests ATLAS FP will not be constraining")
-        return created_new_tns_phot
+        if latest_det.brightness > settings.ATLAS_FORCEDPHOT_LIMITINGMAG:
+            logger.info("Skipping ATLAS FP query as latest >5sigma detection "
+                        f"{latest_det.brightness:.2f} ± {latest_det.brightness_error:.2f} "
+                        "suggests ATLAS FP will not be constraining")
+            return created_new_tns_phot
 
     # query ATLAS for new forced photometry
     # get the most recent ATLAS forced photometry point
@@ -798,34 +795,48 @@ def find_public_phot(
     )
     if atlas_data.count():  # if this is true there is existing ATLAS data
         last_atlas_point = atlas_data.order_by("timestamp").last()
-
         now = datetime.now(tz=timezone.utc)
+        # then we should only query ATLAS for this target for forced photometry
+        # since the last point we have, if at all
+        days_ago = (now - last_atlas_point.timestamp).days
         if last_atlas_point.timestamp < now - timedelta(days=forced_phot_tol):
-            # then we should only query ATLAS for this target for forced photometry
-            # since the last point we have
-            days_ago = (now - last_atlas_point.timestamp).days
             query_atlas = (
                 days_ago > 3
             )  # otherwise ATLAS probably won't have anything new
-            print(
-                f"ATLAS photometry already exists for {target.name}, most recent at "
-                + f"{days_ago} days ago"
-            )
+            if query_atlas:
+                logger.info(
+                    f"ATLAS photometry already exists for {target.name}, but most "
+                    f"recent {days_ago} days > forced_phot_tol = {forced_phot_tol} "
+                    "days ago --> querying again"
+                )
+            else:
+                logger.info(
+                    f"ATLAS photometry already exists for {target.name}, but most "
+                    f"recent {days_ago} days < 3 "
+                    "days ago --> NOT querying again"
+                    ""
+                )
         else:
-            # Then we have already queried ATLAS for this target in the past forced_phot_tol days
+            # then we have already queried ATLAS for this target in the past forced_phot_tol days
+            logger.info(
+                f"ATLAS photometry already exists for {target.name}, but most "
+                f"recent {days_ago} days < forced_phot_tol = {forced_phot_tol} "
+                "days ago --> NOT querying again"
+            )
             query_atlas = False
+
 
     if query_atlas and getattr(settings, "SKIP_ATLAS_FORCED_PHOT", False):
         logger.info(
-            "SKIP_ATLAS_FORCED_PHOT is set -- not queuing ATLAS forced "
-            "photometry for %s", target.name
+            "SKIP_ATLAS_FORCED_PHOT is set---not queuing ATLAS forced "
+            f"photometry for {target.name}"
         )
         query_atlas = False
 
     if query_atlas:
         logger.info(
             "Asynchronously obtaining ATLAS forced photometry with "
-            + f"days_ago = {min(days_ago_max, days_ago):.2f}"
+            f"days_ago = {min(days_ago_max, days_ago):.2f}"
         )
         async_atlas_query.using(
             priority=queue_priority  # this sets the priority to whatever is passed in
