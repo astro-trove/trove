@@ -28,6 +28,7 @@
       {% if event_candidate.nonlocalizedevent.event_type == "GW" %}
           <a href="{{ event_candidate.nonlocalizedevent.gracedb_url }}" target="_blank"><img src="https://gracedb.ligo.org/static/images/favicon.png" alt="GraceDB" title="GraceDB" class="icon" /></a>
           <a href="{{ event_candidate.nonlocalizedevent.treasuremap_url }}" target="_blank"><img src="https://treasuremap.space/gwtm_logo.png" alt="Gravitational Wave Treasure Map" title="Gravitational Wave Treasure Map" class="icon" /></a>
+          <a href="{{ event_candidate.nonlocalizedevent.id|gcn_url_from_pk }}" target="_blank"><img src="https://gcn.nasa.gov/_static/app/_assets/logo-4EAIQNUK.svg" alt="GCN" title="GCN" class="icon" /></a>
       {% endif %}
       {% if not event_candidate.viable %}</strike>{% endif %}
     </dd>
