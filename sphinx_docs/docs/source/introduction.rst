@@ -4,6 +4,8 @@ Welcome to TROVE's documentation!
 **TROVE** (the Tool for Rapid Object Vetting and Examination) is a web application and application programming interface (API) 
 designed for real-time object vetting of new transients for optimizing follow-up of poorly localized astronomical events.
 
+**Read our new paper describing the infrastructure of TROVE 1.0!** `N. Franz, N. Vieira et al. 2026. The Multimessenger Treasure TROVE: A Community Tool for Quantitative, Real-time Vetting of Candidate Counterparts. <https://scixplorer.org/abs/2026arXiv261206408F>`_
+
 Quickstart
 ----------
 
@@ -20,7 +22,7 @@ Video Demo
 
 See `this page <https://github.com/scimma/openMMA/wiki/Telecon20261130>`_ for a video 
 demo and slides from a presentation given by Noah Franz and Nick Vieira at the 30 
-November 2026 Open Multi-messenger Astrophysics call.
+November 2026 Open Multi-Messenger Astrophysics call.
 
 Getting Additional Help
 -----------------------
