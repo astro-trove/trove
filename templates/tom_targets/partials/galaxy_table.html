@@ -16,7 +16,11 @@
   {% for galaxy in galaxies %}
     <tr>
       <td>{{ forloop.counter }}</td>
-      <td><a href="https://ned.ipac.caltech.edu/conesearch?search_type=Near%20Position%20Search&in_csys=Equatorial&in_equinox=J2000&ra={{galaxy.RA}}d&dec={{galaxy.Dec}}d&radius=0.02" target="_blank">{{ galaxy.ID }}</a> ({{ galaxy.Source }})</td>
+      <td>
+        <a href="https://ned.ipac.caltech.edu/conesearch?search_type=Near%20Position%20Search&in_csys=Equatorial&in_equinox=J2000&ra={{galaxy.RA}}d&dec={{galaxy.Dec}}d&radius=0.02" target="_blank">{{ galaxy.ID }}</a>
+        ({{ galaxy.Source }})&nbsp;
+        <a href="https://blackpearl.blackgem.org/regalade.php?cat=regalade&query={{galaxy.RA}}+{{galaxy.Dec}}" target="_blank" title="View field in REGALADE galaxy viewer"><img src="https://blackpearl.blackgem.org/favicon.png" alt="REGALADE" style="height: 1.2em; width: auto; vertical-align: -0.125em;"></a>
+      </td>
       <td>{{ galaxy.PCC|floatformat:3 }}</td>
       <td>{{ galaxy.Offset|floatformat:2 }}</td>
       {% if galaxy.Dist and galaxy.Dist|floatformat != 'nan' %}
