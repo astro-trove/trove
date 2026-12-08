@@ -556,7 +556,7 @@ candidate electromagnetic (EM) counterparts in host galaxies at the approximate
 luminosity distance of {nle_name}. We further crossmatch to minor planet, point source, 
 and AGN catalogs and rule out sources that do not appear photometrically similar to 
 expected transients. For additional details, see the vetting procedures described in 
-N. Franz, et al., 2025 (ApJL 994, 2, L45) and N. Vieira et al., 2026 (ApJ 1007, 2, 116).
+N. Franz, N. Vieira, et al. (2026) (arXiv: 2612.06408).
 
 Below, we report the top {ncands} candidates that remain viable after running our 
 vetting procedure using publicly available information on all publicly reported 
@@ -570,7 +570,7 @@ recent >3sigma detection, and TROVE score (kilonova 'KN', 'AGN-flare',
 kilonova-in-supernova 'KN-in-SN', or super-kilonova 'super-KN', based on the type of 
 GW event and selecting the highest when multiple scores are computed). Candidates are 
 ranked using the scoring procedure designed to identify counterparts to GW events 
-(N. Franz, et al., 2025 and N. Vieira et al., 2026).
+(N. Franz, N. Vieira, et al. 2026).
 
 | Name | RA [HMS] | Dec [DMS] | Initial Detecting Instrument | Localization Score | Most Likely Host-z | Distance Score | Most Recent Mag | Most Recent Mag Time [MJD] | Most Recent Det | Most Recent Det Time [MJD] |TROVE Score |
 | :------- | :------: | -------: | -------: | -------: | -------: | -------: | -------: | -------: | -------: | -------: | -------: |"""
