@@ -3,8 +3,8 @@ How Scoring Works
 
 This page very briefly describes the various subscores which go into the total, overall 
 score. This overall score is a number between 0 and 1, and is a product of several other 
-numbers (subsocres) which themselves are between 0 and 1. For details, see Franz et 
-al., in prep. 
+numbers (subsocres) which themselves are between 0 and 1. For details, see 
+`Franz, Vieira, et al. 2026 <https://scixplorer.org/abs/2026arXiv261206408F/abstract>`_.
 
 
 Localization (2D) Subscores
@@ -49,7 +49,7 @@ The computation of the distance subscore has two regimes:
    as they have broader uncertainties. 
 
 
-The following figure from Franz et al., in prep explains this distance score 
+The following figure from `Franz, Vieira, et al. 2026 <https://scixplorer.org/abs/2026arXiv261206408F/abstract>`_ explains this distance score 
 graphically, where the event in question is a gravitational wave: 
 
 .. image:: explainedimg/distance_scoring.png
@@ -193,7 +193,8 @@ Two important notes:
 2. Available models do not place any useful constraints on the decay rate of super-KNe, 
    nor have super-KNe been observed in nature. 
 
-These constraints can also be understood graphically:
+These constraints can also be understood graphically 
+(figure from figure from `Franz, Vieira, et al. 2026 <https://scixplorer.org/abs/2026arXiv261206408F/abstract>`_):
 
 .. image:: explainedimg/phot-scoring-vis.png
 
