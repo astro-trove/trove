@@ -659,9 +659,12 @@ ranked using the scoring procedure designed to identify counterparts to GW event
 
             if latest_phot.brightness_error is not None:  # detection
                 phot_str_latest_phot = f"{latest_phot.brightness:.2f} +/- {latest_phot.brightness_error:.2f} {src_str_latest_phot}"
+            elif latest_phot.brightness is not None:
+                # a detection reported to TNS but without error, see AT2026alae for an example
+                phot_str_latest_phot = f"{latest_phot.brightness:.2f} +/- no err. {src_str_latest_phot}"
             else:  # non-detection
                 phot_str_latest_phot = f">{latest_phot.limit:.2f} {src_str_latest_phot}"
-
+                    
             epoch_latest_phot = Time(latest_phot.timestamp).mjd
             epoch_str_latest_phot = f"{float(epoch_latest_phot):.5f}"
 
