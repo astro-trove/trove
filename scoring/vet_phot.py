@@ -737,12 +737,12 @@ def find_public_phot(
     target: Target
         The Trove Target model object to find data for
     forced_phot_tol: int = 1
-        The tolerance on the forced photometry sources. If we have queried for forced
+        The tolerance in days on ATLAS forced photometry. If we have queried for forced
         photometry in the past forced_phot_tol days, we skip querying for more.
     days_ago_max: int = 200
-        The days ago to query forced photometry servers for. If forced photometry
-        already exists from a service within days_ago, we only query for the days since
-        the last existing photometry point.
+        The days ago to query the ATLAS forced photometry server for. If forced
+        photometry already exists from ATLAS within days_ago_max, we only query for the
+        days since the last existing photometry point.
 
     Returns
     -------
@@ -814,7 +814,6 @@ def find_public_phot(
                     f"ATLAS photometry already exists for {target.name}, but most "
                     f"recent {days_ago} days < 3 "
                     "days ago --> NOT querying again"
-                    ""
                 )
         else:
             # then we have already queried ATLAS for this target in the past forced_phot_tol days
