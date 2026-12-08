@@ -194,7 +194,7 @@ Two important notes:
    nor have super-KNe been observed in nature. 
 
 These constraints can also be understood graphically 
-(figure from N. Franz, N. Vieira, et al. 2026 <https://scixplorer.org/abs/2026arXiv261206408F>`_):
+(figure from `N. Franz, N. Vieira, et al. 2026 <https://scixplorer.org/abs/2026arXiv261206408F>`_):
 
 .. image:: explainedimg/phot-scoring-vis.png
 
