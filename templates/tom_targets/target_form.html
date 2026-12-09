@@ -48,11 +48,24 @@
         <select x-model="permission" name="permissions" class="form-control" id="id_permissions">
           <option value="PUBLIC">Public</option>
           <option value="OPEN" {% if form.permissions.value == 'OPEN' %}selected{% endif %}>Open</option>
+          <option value="PRIVATE" {% if form.permissions.value == 'PRIVATE' %}selected{% endif %}>Private</option>
         </select>
         <div class="form-text text-muted">
           <small>Open: Targets will be visible to all users, even if not logged-in.<br/>
-          Public: Targets will be visible to all logged in users.</small>
+          Public: Targets will be visible to all logged in users.<br/>
+          Private: visible only to members of the selected groups.</small>
         </div>
+    </div>
+    <div class="col-md-6">
+      <div x-show="permission == 'PRIVATE'" x-transition>
+        <span>If PRIVATE, target will further only be visible to members of these groups:</span>
+          {% bootstrap_field form.groups show_label=False %}
+          {% if not request.user.groups.exists %}
+            <p class="text-muted">No groups have been created.<br/>
+              <a href="{% url 'group-create' %}">Create groups.</a>
+            </p>
+          {% endif %}
+      </div>
     </div>
 </div>
   {% if not object %}
