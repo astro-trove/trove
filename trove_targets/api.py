@@ -1,4 +1,4 @@
-from typing import List
+from typing import List, Literal
 from astropy.time import Time, TimezoneInfo
 from ninja import Router, Schema
 from ninja.orm import create_schema
@@ -24,7 +24,7 @@ class UploadTargetSchema(Schema):
     name: str
     ra: float
     dec: float
-    permissions: str = "PUBLIC"
+    permissions: Literal["PUBLIC"] = "PUBLIC"
     type: str = "SIDEREAL"
     epoch: int = 2000
     photometry: List[PhotometrySchema] = None

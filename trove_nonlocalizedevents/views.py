@@ -556,7 +556,7 @@ candidate electromagnetic (EM) counterparts in host galaxies at the approximate
 luminosity distance of {nle_name}. We further crossmatch to minor planet, point source, 
 and AGN catalogs and rule out sources that do not appear photometrically similar to 
 expected transients. For additional details, see the vetting procedures described in 
-N. Franz, et al., 2025 (ApJL 994, 2, L45) and N. Vieira et al., 2026 (ApJ 1007, 2, 116).
+N. Franz, N. Vieira, et al. (2026) (arXiv: 2612.06408).
 
 Below, we report the top {ncands} candidates that remain viable after running our 
 vetting procedure using publicly available information on all publicly reported 
@@ -570,7 +570,7 @@ recent >3sigma detection, and TROVE score (kilonova 'KN', 'AGN-flare',
 kilonova-in-supernova 'KN-in-SN', or super-kilonova 'super-KN', based on the type of 
 GW event and selecting the highest when multiple scores are computed). Candidates are 
 ranked using the scoring procedure designed to identify counterparts to GW events 
-(N. Franz, et al., 2025 and N. Vieira et al., 2026).
+(N. Franz, N. Vieira, et al. 2026).
 
 | Name | RA [HMS] | Dec [DMS] | Initial Detecting Instrument | Localization Score | Most Likely Host-z | Distance Score | Most Recent Mag | Most Recent Mag Time [MJD] | Most Recent Det | Most Recent Det Time [MJD] |TROVE Score |
 | :------- | :------: | -------: | -------: | -------: | -------: | -------: | -------: | -------: | -------: | -------: | -------: |"""
@@ -659,9 +659,12 @@ ranked using the scoring procedure designed to identify counterparts to GW event
 
             if latest_phot.brightness_error is not None:  # detection
                 phot_str_latest_phot = f"{latest_phot.brightness:.2f} +/- {latest_phot.brightness_error:.2f} {src_str_latest_phot}"
+            elif latest_phot.brightness is not None:
+                # a detection reported to TNS but without error, see AT2026alae for an example
+                phot_str_latest_phot = f"{latest_phot.brightness:.2f} +/- no err. {src_str_latest_phot}"
             else:  # non-detection
                 phot_str_latest_phot = f">{latest_phot.limit:.2f} {src_str_latest_phot}"
-
+                    
             epoch_latest_phot = Time(latest_phot.timestamp).mjd
             epoch_str_latest_phot = f"{float(epoch_latest_phot):.5f}"
 

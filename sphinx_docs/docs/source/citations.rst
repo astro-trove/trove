@@ -3,16 +3,33 @@ Publications & Citing TROVE
 
 If you use TROVE, please cite the following:
 
-- Franz et al., in prep. The Multimessenger Treasure TROVE: A Community Tool for Quantitative, Real-time Vetting of Candidate Counterparts. Coming **very** soon!
-- `Vieira et al. 2026. Search For a Counterpart to the Subsolar Mass Gravitational Wave Candidate S251112cm. <https://ui.adsabs.harvard.edu/abs/2026arXiv260317009V/abstract>`_
-- `Franz et al. 2025. Optimizing Kilonova Searches: A Case Study of the Type IIb SN 2025ulz in the Localization Volume of the Low-significance Gravitational Wave Event S250818k. <https://ui.adsabs.harvard.edu/abs/2025ApJ...994L..45F/abstract>`_
+- `N. Franz, N. Vieira et al. 2026. The Multimessenger Treasure TROVE: A Community Tool for Quantitative, Real-time Vetting of Candidate Counterparts. <https://scixplorer.org/abs/2026arXiv261206408F>`_
+- `N. Vieira, N. Franz et al. 2026. Search For a Counterpart to the Subsolar Mass Gravitational Wave Candidate S251112cm. <https://scixplorer.org/abs/2025ApJ...994L..45F>`_
+- `N. Franz et al. 2025. Optimizing Kilonova Searches: A Case Study of the Type IIb SN 2025ulz in the Localization Volume of the Low-significance Gravitational Wave Event S250818k. <https://scixplorer.org/abs/2025ApJ...994L..45F>`_
 
-Check out `this page on the Astrophysics Data Server / Sci X <https://ui.adsabs.harvard.edu/public-libraries/FbWmAEsISc2FpGphMW_jXQ>`_ for a full list of publications which were predecessors to TROVE or use TROVE!
+Check out `this page on Sci X <https://ui.adsabs.harvard.edu/public-libraries/FbWmAEsISc2FpGphMW_jXQ>`_ for a full list of publications which were predecessors to TROVE or use TROVE!
 
 BibTeX of papers to cite
 ------------------------
 
 .. code-block::
+
+    @ARTICLE{2026arXiv261206408F,
+           author = {{Franz}, Noah and {Vieira}, Nicholas and {Hosseinzadeh}, Griffin and {Panda}, Shivam and {Kilpatrick}, Charles D. and {Sand}, David J. and {Fong}, Wen-fai and {Alexander}, Kate D. and {Bostroem}, K. Azalee and {Darc}, Phelipe and {Leal}, Bernard and {Noel}, Phillip and {Paterson}, Kerry and {Pearson}, Jeniveve and {Rastinejad}, Jillian and {Ransome}, Conor and {Ravi}, Aravind P. and {Shrestha}, Manisha and {Subrayan}, Bhagya and {Williams}, Maia and {Coughlin}, Michael W. and {Coulter}, David and {Bommireddy}, Hemanth and {Hoogendam}, Willem B. and {Smith}, Adam J. and {Spekkens}, Kristine and {Wyatt}, Samuel D.},
+            title = "{The Multimessenger Treasure TROVE: A Community Tool for Quantitative, Real-time Vetting of Candidate Counterparts}",
+          journal = {arXiv e-prints},
+         keywords = {High Energy Astrophysical Phenomena, Instrumentation and Methods for Astrophysics},
+             year = 2026,
+            month = dec,
+              eid = {arXiv:2612.06408},
+            pages = {arXiv:2612.06408},
+    archivePrefix = {arXiv},
+           eprint = {2612.06408},
+     primaryClass = {astro-ph.HE},
+           adsurl = {https://scixplorer.org/abs/2026arXiv261206408F},
+          adsnote = {Provided by the SAO/NASA Astrophysics Data System}
+    }
+
 
    @ARTICLE{2025ApJ...994L..45F,
 	   author = {{Franz}, Noah and {Subrayan}, Bhagya and {Kilpatrick}, Charles D. and {Hosseinzadeh}, Griffin and {Sand}, David J. and {Alexander}, Kate D. and {Fong}, Wen-fai and {Christy}, Collin T. and {Pearson}, Jeniveve and {Laskar}, Tanmoy and et al.},

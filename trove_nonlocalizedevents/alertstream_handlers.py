@@ -13,7 +13,6 @@ from email.mime.text import MIMEText
 import smtplib
 
 from django.contrib.auth.models import Group
-from django.contrib.sites.models import Site
 from django.conf import settings
 from django.db.utils import IntegrityError
 from django.core.exceptions import FieldError
@@ -303,12 +302,8 @@ def handle_einstein_probe_alert(message, metadata):
     # Get or create is safer and prevents the 500 crash here
     EventCandidate.objects.get_or_create(target=t_ep, nonlocalizedevent=nonlocalizedevent)
     vet_or_post_error(t_ep)
-    query = {"localization_event": nonlocalizedevent.event_id, "localization_prob": 95, "localization_dt": 3}
-    survey_obs_link = (
-        f"https://{Site.objects.get_current().domain}{reverse('surveys:observations')}?{urllib.parse.urlencode(query)}"
-    )
-    alert_text = ALERT_TEXT_EP.format(survey_obs_link=survey_obs_link, target_link=settings.TARGET_LINKS[0][0]).format(
-        target=t_ep
+    alert_text = ALERT_TEXT_EP.format(nle_link=settings.NLE_LINKS[0][0], target_link=settings.TARGET_LINKS[0][0]).format(
+        nle=nonlocalizedevent, target=t_ep
     )
     logger.info(f"Sending EP alert: {alert_text}")
     # slack_ep.chat_postMessage(channel='alerts-ep', text=alert_text)
@@ -317,7 +312,7 @@ def handle_einstein_probe_alert(message, metadata):
 
 
 def handle_icecube_alert(alert):
-    logger.warning(f"Handling Einstein Probe alert: {alert}")
+    logger.warning(f"Handling IceCube alert: {alert}")
 
     nonlocalizedevent, nle_created = NonLocalizedEvent.objects.get_or_create(
         event_id=alert["RunNum_EventNum"],

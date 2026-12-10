@@ -40,6 +40,24 @@
             font-weight: bold;
             color: #221d1c;
         }
+
+        /* Small message shown once the event has started */
+        #started-msg {
+            display: none;
+            font-size: 24px;
+            color: #221d1c;
+            margin-top: 4px;
+        }
+
+        .started {
+            animation: pop 0.6s ease-out;
+        }
+
+        @keyframes pop {
+            0%   { transform: scale(0.4); opacity: 0; }
+            60%  { transform: scale(1.15); opacity: 1; }
+            100% { transform: scale(1); }
+        }
     </style>
 </head>
 <body>
@@ -49,53 +67,79 @@
             {{ data.days|stringformat:"02d" }} : {{ data.hours|stringformat:"02d" }} : {{ data.minutes|stringformat:"02d" }} : {{ data.seconds|stringformat:"02d" }}
         </div>
         <div id="countdown-units">
-            dd : hh : mm : ss
+            days : hours : mins : secs
         </div>
+        <div id="started-msg" class="started">It has begun!</div>
     </div>
     <p><a href="https://observing.docs.ligo.org/plan/" target="_blank">{{ data.flavortext }}</a></p>
+
  
     <script>
-        // Function to update the countdown timer
+        var countdownEl = document.getElementById('countdown');
+        var unitsEl = document.getElementById('countdown-units');
+
+        // Read the starting values straight from the template data
+        var days    = parseInt("{{ data.days|default:0 }}", 10)    || 0;
+        var hours   = parseInt("{{ data.hours|default:0 }}", 10)   || 0;
+        var minutes = parseInt("{{ data.minutes|default:0 }}", 10) || 0;
+        var seconds = parseInt("{{ data.seconds|default:0 }}", 10) || 0;
+
+        var timerId = null;
+
+        function pad(n) {
+            return (n < 10 ? '0' : '') + n;
+        }
+
+        function render() {
+            countdownEl.textContent =
+                pad(days) + ' : ' + pad(hours) + ' : ' + pad(minutes) + ' : ' + pad(seconds);
+        }
+
+        // The event is in the past (or exactly now) if the total time left is zero or negative
+        function isPast() {
+            return (days * 86400 + hours * 3600 + minutes * 60 + seconds) <= 0;
+        }
+
+        function showStarted() {
+            // Keep 00 : 00 : 00 : 00 on screen and show the message underneath
+            document.getElementById('started-msg').style.display = 'block';
+        }
+
+        // Normal per-second countdown
         function updateTimer() {
-            var days = parseInt(document.getElementById('countdown').textContent.split(':')[0]);
-            var hours = parseInt(document.getElementById('countdown').textContent.split(':')[1]);
-            var minutes = parseInt(document.getElementById('countdown').textContent.split(':')[2]);
-            var seconds = parseInt(document.getElementById('countdown').textContent.split(':')[3]);
- 
             if (seconds > 0) {
                 seconds--;
-            } else {
-                if (minutes > 0) {
-                    minutes--;
-                    seconds = 59;
-                } else {
-                    if (hours > 0) {
-                        hours--;
-                        minutes = 59;
-                        seconds = 59;
-                    } else {
-                        if (days > 0) {
-                        days--;
-                        hours = 23;
-                        minutes = 59;
-                        seconds = 59;
-                    } else {
-                        }
-                            // Timer has reached zero, you can handle this case as needed
-                    }
-                }
+            } else if (minutes > 0) {
+                minutes--;
+                seconds = 59;
+            } else if (hours > 0) {
+                hours--;
+                minutes = 59;
+                seconds = 59;
+            } else if (days > 0) {
+                days--;
+                hours = 23;
+                minutes = 59;
+                seconds = 59;
             }
- 
-            // Update the timer display
-            document.getElementById('countdown').textContent =
-                (days < 10 ? '0' : '') + days + ' : ' +
-                (hours < 10 ? '0' : '') + hours + ' : ' +
-                (minutes < 10 ? '0' : '') + minutes + ' : ' +
-                (seconds < 10 ? '0' : '') + seconds;
+
+            render();
+
+            if (isPast()) {
+                clearInterval(timerId);
+                showStarted();
+            }
         }
- 
-        // Update the timer every second
-        setInterval(updateTimer, 1000);
+
+        if (isPast()) {
+            // Event already happened: run the normal timer from 3 seconds, then TADA
+            days = 0;
+            hours = 0;
+            minutes = 0;
+            seconds = 3;
+        }
+        render();
+        timerId = setInterval(updateTimer, 1000);
     </script>
 </body>
 </html>

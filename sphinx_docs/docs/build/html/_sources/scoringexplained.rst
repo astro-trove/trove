@@ -3,8 +3,8 @@ How Scoring Works
 
 This page very briefly describes the various subscores which go into the total, overall 
 score. This overall score is a number between 0 and 1, and is a product of several other 
-numbers (subsocres) which themselves are between 0 and 1. For details, see Franz et 
-al., in prep. 
+numbers (subsocres) which themselves are between 0 and 1. For details, see 
+`N. Franz, N. Vieira, et al. 2026 <https://scixplorer.org/abs/2026arXiv261206408F>`_.
 
 
 Localization (2D) Subscores
@@ -49,7 +49,7 @@ The computation of the distance subscore has two regimes:
    as they have broader uncertainties. 
 
 
-The following figure from Franz et al., in prep explains this distance score 
+The following figure from `N. Franz, N. Vieira et al. 2026 <https://scixplorer.org/abs/2026arXiv261206408F>`_ explains this distance score 
 graphically, where the event in question is a gravitational wave: 
 
 .. image:: explainedimg/distance_scoring.png
@@ -193,7 +193,8 @@ Two important notes:
 2. Available models do not place any useful constraints on the decay rate of super-KNe, 
    nor have super-KNe been observed in nature. 
 
-These constraints can also be understood graphically:
+These constraints can also be understood graphically 
+(figure from `N. Franz, N. Vieira, et al. 2026 <https://scixplorer.org/abs/2026arXiv261206408F>`_):
 
 .. image:: explainedimg/phot-scoring-vis.png
 
@@ -214,7 +215,7 @@ super-KN ranges.
 ``KilonovaSCORER`` assesses whether a candidate's photometry is consistent with a suite 
 of synthetic KN light curves. At present, we test whether a candidate is 
 consistent with the simple two-component KN model of A. Villar et al. (2017). 
-See `P. Darc et al. (2026) <https://scixplorer.org/abs/2026PASP..138h4502D/abstract>`_ 
+See `P. Darc & C. Kilpatrick (2026) <https://scixplorer.org/abs/2026PASP..138h4502D>`_ 
 for more details. 
 
 
