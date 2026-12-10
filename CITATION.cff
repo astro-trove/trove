@@ -1,0 +1,244 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "The Multimessenger Treasure TROVE: A Community Tool for Quantitative, Real-time Vetting of Candidate Counterparts"
+version: 1.0.0
+repository-code: "https://github.com/astro-trove/trove"
+authors:
+  - family-names: Franz
+    given-names: Noah
+    affiliation: "Department of Astronomy and Steward Observatory, University of Arizona, 933 North Cherry Avenue, Tucson, AZ 85721-0065, USA"
+    orcid: "https://orcid.org/0000-0003-4537-3575"
+  - family-names: Vieira
+    given-names: Nicholas
+    affiliation: "Center for Interdisciplinary Exploration and Research in Astrophysics, Northwestern University, 1800 Sherman Ave., 8th Floor, Evanston, IL 60201, USA"
+    orcid: "https://orcid.org/0000-0001-7815-7604"
+  - family-names: Hosseinzadeh
+    given-names: Griffin
+    affiliation: "Department of Astronomy & Astrophysics, University of California, San Diego, 9500 Gilman Drive, MC 0424, La Jolla, CA 92093-0424, USA"
+    orcid: "https://orcid.org/0000-0002-0832-2974"
+  - family-names: Panda
+    given-names: Shivam
+    affiliation: "Center for Interdisciplinary Exploration and Research in Astrophysics, Northwestern University, 1800 Sherman Ave., 8th Floor, Evanston, IL 60201, USA; Department of Physics and Astronomy, Northwestern University, 2145 Sheridan Road, Evanston, IL 60208, USA"
+    orcid: "https://orcid.org/0009-0000-5597-998X"
+  - family-names: Kilpatrick
+    given-names: Charles D.
+    affiliation: "Center for Interdisciplinary Exploration and Research in Astrophysics, Northwestern University, 1800 Sherman Ave., 8th Floor, Evanston, IL 60201, USA"
+    orcid: "https://orcid.org/0000-0002-5740-7747"
+  - family-names: Sand
+    given-names: David J.
+    affiliation: "Department of Astronomy and Steward Observatory, University of Arizona, 933 North Cherry Avenue, Tucson, AZ 85721-0065, USA"
+    orcid: "https://orcid.org/0000-0003-4102-380X"
+  - family-names: Fong
+    given-names: Wen-fai
+    affiliation: "Center for Interdisciplinary Exploration and Research in Astrophysics, Northwestern University, 1800 Sherman Ave., 8th Floor, Evanston, IL 60201, USA; Department of Physics and Astronomy, Northwestern University, 2145 Sheridan Road, Evanston, IL 60208, USA"
+    orcid: "https://orcid.org/0000-0002-7374-935X"
+  - family-names: Alexander
+    given-names: Kate D.
+    affiliation: "Department of Astronomy and Steward Observatory, University of Arizona, 933 North Cherry Avenue, Tucson, AZ 85721-0065, USA"
+    orcid: "https://orcid.org/0000-0002-8297-2473"
+  - family-names: Bostroem
+    given-names: K. Azalee
+    affiliation: "Spitzer Science Center, California Institute of Technology, Pasadena, CA 91125, USA"
+    orcid: "https://orcid.org/0000-0002-4924-444X"
+  - family-names: Darc
+    given-names: Phelipe
+    affiliation: "Laboratório de Inteligência Artificial, Centro Brasileiro de Pesquisas Físicas, Rua Dr. Xavier Sigaud 150, CEP 22290-180, Rio de Janeiro, RJ, Brazil"
+    orcid: "https://orcid.org/0000-0001-8833-474X"
+  - family-names: Leal
+    given-names: Bernard
+    affiliation: "Department of Astronomy and Steward Observatory, University of Arizona, 933 North Cherry Avenue, Tucson, AZ 85721-0065, USA"
+    orcid: "https://orcid.org/0009-0008-6920-2053"
+  - family-names: Noel
+    given-names: Phillip
+    affiliation: "Department of Astronomy and Steward Observatory, University of Arizona, 933 North Cherry Avenue, Tucson, AZ 85721-0065, USA"
+    orcid: "https://orcid.org/0009-0006-0647-636X"
+  - family-names: Paterson
+    given-names: Kerry
+    affiliation: "Max-Planck-Institut für Astronomie, Königstuhl 17, 69117 Heidelberg, Germany"
+    orcid: "https://orcid.org/0000-0001-8340-3486"
+  - family-names: Pearson
+    given-names: Jeniveve
+    affiliation: "Department of Astronomy & Astrophysics, University of California, San Diego, 9500 Gilman Drive, MC 0424, La Jolla, CA 92093-0424, USA"
+    orcid: "https://orcid.org/0000-0002-0744-0047"
+  - family-names: Rastinejad
+    given-names: Jillian
+    affiliation: "Department of Astronomy, University of Maryland, College Park, MD 20742-2421, USA"
+    orcid: "https://orcid.org/0000-0002-9267-6213"
+  - family-names: Ransome
+    given-names: Conor
+    affiliation: "Department of Astronomy and Steward Observatory, University of Arizona, 933 North Cherry Avenue, Tucson, AZ 85721-0065, USA"
+    orcid: "https://orcid.org/0000-0003-4175-4960"
+  - family-names: Ravi
+    given-names: Aravind P.
+    affiliation: "Department of Astronomy and Steward Observatory, University of Arizona, 933 North Cherry Avenue, Tucson, AZ 85721-0065, USA"
+    orcid: "https://orcid.org/0000-0002-7352-7845"
+  - family-names: Shrestha
+    given-names: Manisha
+    affiliation: "School of Physics and Astronomy, Monash University, Clayton, Victoria 3800, Australia; OzGrav: The ARC Centre of Excellence for Gravitational Wave Discovery, Clayton, Victoria 3800, Australia"
+    orcid: "https://orcid.org/0000-0002-4022-1874"
+  - family-names: Subrayan
+    given-names: Bhagya
+    affiliation: "Department of Astronomy and Steward Observatory, University of Arizona, 933 North Cherry Avenue, Tucson, AZ 85721-0065, USA"
+    orcid: "https://orcid.org/0000-0001-8073-8731"
+  - family-names: Williams
+    given-names: Maia
+    affiliation: "Center for Interdisciplinary Exploration and Research in Astrophysics, Northwestern University, 1800 Sherman Ave., 8th Floor, Evanston, IL 60201, USA; Department of Physics and Astronomy, Northwestern University, 2145 Sheridan Road, Evanston, IL 60208, USA"
+    orcid: "https://orcid.org/0000-0002-0025-3601"
+  - family-names: Coughlin
+    given-names: Michael W.
+    affiliation: "School of Physics and Astronomy, University of Minnesota, Minneapolis, MN 55455, USA"
+    orcid: "https://orcid.org/0000-0002-8262-2924"
+  - family-names: Coulter
+    given-names: David
+    affiliation: "William H. Miller III Department of Physics & Astronomy, Johns Hopkins University, 3400 N Charles St, Baltimore, MD 21218, USA; Space Telescope Science Institute, 3700 San Martin Drive, Baltimore, MD 21218, USA"
+    orcid: "https://orcid.org/0000-0003-4263-2228"
+  - family-names: Bommireddy
+    given-names: Hemanth
+    affiliation: "Departamento de Astronomia (DAS), Universidad de Chile, Camino el Observatorio 1515, Las Condes, Santiago, Chile; Data and Artificial Intelligence Initiative (IDIA), Faculty of Physical and Mathematical Sciences, Universidad de Chile, Santiago, Chile"
+    orcid: "https://orcid.org/0009-0007-4271-6444"
+  - family-names: Hoogendam
+    given-names: Willem B.
+    affiliation: "Institute for Astronomy, University of Hawaiʻi, 2680 Woodlawn Drive, Honolulu, HI 96822, USA"
+    orcid: "https://orcid.org/0000-0003-3953-9532"
+  - family-names: Smith
+    given-names: Adam J.
+    affiliation: "Astrophysics Research Centre, School of Mathematics and Physics, Queen's University Belfast, Belfast BT7 1NN, UK"
+    orcid: "https://orcid.org/0009-0007-9351-675X"
+  - family-names: Spekkens
+    given-names: Kristine
+    affiliation: "Department of Physics, Engineering Physics and Astronomy, Queen's University, 64 Bader Lane, Kingston, ON K7L 2E1, Canada"
+    orcid: "https://orcid.org/0000-0002-0956-7949"
+  - family-names: Wyatt
+    given-names: Samuel D.
+    affiliation: "Astrophysics & Space Center, Schmidt Sciences, Baltimore, MD, USA"
+    orcid: "https://orcid.org/0000-0003-2732-4956"
+keywords:
+  - High Energy Astrophysical Phenomena
+  - Instrumentation and Methods for Astrophysics
+preferred-citation:
+  type: article
+  title: "The Multimessenger Treasure TROVE: A Community Tool for Quantitative, Real-time Vetting of Candidate Counterparts"
+  authors:
+    - family-names: Franz
+      given-names: Noah
+      affiliation: "Department of Astronomy and Steward Observatory, University of Arizona, 933 North Cherry Avenue, Tucson, AZ 85721-0065, USA"
+      orcid: "https://orcid.org/0000-0003-4537-3575"
+    - family-names: Vieira
+      given-names: Nicholas
+      affiliation: "Center for Interdisciplinary Exploration and Research in Astrophysics, Northwestern University, 1800 Sherman Ave., 8th Floor, Evanston, IL 60201, USA"
+      orcid: "https://orcid.org/0000-0001-7815-7604"
+    - family-names: Hosseinzadeh
+      given-names: Griffin
+      affiliation: "Department of Astronomy & Astrophysics, University of California, San Diego, 9500 Gilman Drive, MC 0424, La Jolla, CA 92093-0424, USA"
+      orcid: "https://orcid.org/0000-0002-0832-2974"
+    - family-names: Panda
+      given-names: Shivam
+      affiliation: "Center for Interdisciplinary Exploration and Research in Astrophysics, Northwestern University, 1800 Sherman Ave., 8th Floor, Evanston, IL 60201, USA; Department of Physics and Astronomy, Northwestern University, 2145 Sheridan Road, Evanston, IL 60208, USA"
+      orcid: "https://orcid.org/0009-0000-5597-998X"
+    - family-names: Kilpatrick
+      given-names: Charles D.
+      affiliation: "Center for Interdisciplinary Exploration and Research in Astrophysics, Northwestern University, 1800 Sherman Ave., 8th Floor, Evanston, IL 60201, USA"
+      orcid: "https://orcid.org/0000-0002-5740-7747"
+    - family-names: Sand
+      given-names: David J.
+      affiliation: "Department of Astronomy and Steward Observatory, University of Arizona, 933 North Cherry Avenue, Tucson, AZ 85721-0065, USA"
+      orcid: "https://orcid.org/0000-0003-4102-380X"
+    - family-names: Fong
+      given-names: Wen-fai
+      affiliation: "Center for Interdisciplinary Exploration and Research in Astrophysics, Northwestern University, 1800 Sherman Ave., 8th Floor, Evanston, IL 60201, USA; Department of Physics and Astronomy, Northwestern University, 2145 Sheridan Road, Evanston, IL 60208, USA"
+      orcid: "https://orcid.org/0000-0002-7374-935X"
+    - family-names: Alexander
+      given-names: Kate D.
+      affiliation: "Department of Astronomy and Steward Observatory, University of Arizona, 933 North Cherry Avenue, Tucson, AZ 85721-0065, USA"
+      orcid: "https://orcid.org/0000-0002-8297-2473"
+    - family-names: Bostroem
+      given-names: K. Azalee
+      affiliation: "Spitzer Science Center, California Institute of Technology, Pasadena, CA 91125, USA"
+      orcid: "https://orcid.org/0000-0002-4924-444X"
+    - family-names: Darc
+      given-names: Phelipe
+      affiliation: "Laboratório de Inteligência Artificial, Centro Brasileiro de Pesquisas Físicas, Rua Dr. Xavier Sigaud 150, CEP 22290-180, Rio de Janeiro, RJ, Brazil"
+      orcid: "https://orcid.org/0000-0001-8833-474X"
+    - family-names: Leal
+      given-names: Bernard
+      affiliation: "Department of Astronomy and Steward Observatory, University of Arizona, 933 North Cherry Avenue, Tucson, AZ 85721-0065, USA"
+      orcid: "https://orcid.org/0009-0008-6920-2053"
+    - family-names: Noel
+      given-names: Phillip
+      affiliation: "Department of Astronomy and Steward Observatory, University of Arizona, 933 North Cherry Avenue, Tucson, AZ 85721-0065, USA"
+      orcid: "https://orcid.org/0009-0006-0647-636X"
+    - family-names: Paterson
+      given-names: Kerry
+      affiliation: "Max-Planck-Institut für Astronomie, Königstuhl 17, 69117 Heidelberg, Germany"
+      orcid: "https://orcid.org/0000-0001-8340-3486"
+    - family-names: Pearson
+      given-names: Jeniveve
+      affiliation: "Department of Astronomy & Astrophysics, University of California, San Diego, 9500 Gilman Drive, MC 0424, La Jolla, CA 92093-0424, USA"
+      orcid: "https://orcid.org/0000-0002-0744-0047"
+    - family-names: Rastinejad
+      given-names: Jillian
+      affiliation: "Department of Astronomy, University of Maryland, College Park, MD 20742-2421, USA"
+      orcid: "https://orcid.org/0000-0002-9267-6213"
+    - family-names: Ransome
+      given-names: Conor
+      affiliation: "Department of Astronomy and Steward Observatory, University of Arizona, 933 North Cherry Avenue, Tucson, AZ 85721-0065, USA"
+      orcid: "https://orcid.org/0000-0003-4175-4960"
+    - family-names: Ravi
+      given-names: Aravind P.
+      affiliation: "Department of Astronomy and Steward Observatory, University of Arizona, 933 North Cherry Avenue, Tucson, AZ 85721-0065, USA"
+      orcid: "https://orcid.org/0000-0002-7352-7845"
+    - family-names: Shrestha
+      given-names: Manisha
+      affiliation: "School of Physics and Astronomy, Monash University, Clayton, Victoria 3800, Australia; OzGrav: The ARC Centre of Excellence for Gravitational Wave Discovery, Clayton, Victoria 3800, Australia"
+      orcid: "https://orcid.org/0000-0002-4022-1874"
+    - family-names: Subrayan
+      given-names: Bhagya
+      affiliation: "Department of Astronomy and Steward Observatory, University of Arizona, 933 North Cherry Avenue, Tucson, AZ 85721-0065, USA"
+      orcid: "https://orcid.org/0000-0001-8073-8731"
+    - family-names: Williams
+      given-names: Maia
+      affiliation: "Center for Interdisciplinary Exploration and Research in Astrophysics, Northwestern University, 1800 Sherman Ave., 8th Floor, Evanston, IL 60201, USA; Department of Physics and Astronomy, Northwestern University, 2145 Sheridan Road, Evanston, IL 60208, USA"
+      orcid: "https://orcid.org/0000-0002-0025-3601"
+    - family-names: Coughlin
+      given-names: Michael W.
+      affiliation: "School of Physics and Astronomy, University of Minnesota, Minneapolis, MN 55455, USA"
+      orcid: "https://orcid.org/0000-0002-8262-2924"
+    - family-names: Coulter
+      given-names: David
+      affiliation: "William H. Miller III Department of Physics & Astronomy, Johns Hopkins University, 3400 N Charles St, Baltimore, MD 21218, USA; Space Telescope Science Institute, 3700 San Martin Drive, Baltimore, MD 21218, USA"
+      orcid: "https://orcid.org/0000-0003-4263-2228"
+    - family-names: Bommireddy
+      given-names: Hemanth
+      affiliation: "Departamento de Astronomia (DAS), Universidad de Chile, Camino el Observatorio 1515, Las Condes, Santiago, Chile; Data and Artificial Intelligence Initiative (IDIA), Faculty of Physical and Mathematical Sciences, Universidad de Chile, Santiago, Chile"
+      orcid: "https://orcid.org/0009-0007-4271-6444"
+    - family-names: Hoogendam
+      given-names: Willem B.
+      affiliation: "Institute for Astronomy, University of Hawaiʻi, 2680 Woodlawn Drive, Honolulu, HI 96822, USA"
+      orcid: "https://orcid.org/0000-0003-3953-9532"
+    - family-names: Smith
+      given-names: Adam J.
+      affiliation: "Astrophysics Research Centre, School of Mathematics and Physics, Queen's University Belfast, Belfast BT7 1NN, UK"
+      orcid: "https://orcid.org/0009-0007-9351-675X"
+    - family-names: Spekkens
+      given-names: Kristine
+      affiliation: "Department of Physics, Engineering Physics and Astronomy, Queen's University, 64 Bader Lane, Kingston, ON K7L 2E1, Canada"
+      orcid: "https://orcid.org/0000-0002-0956-7949"
+    - family-names: Wyatt
+      given-names: Samuel D.
+      affiliation: "Astrophysics & Space Center, Schmidt Sciences, Baltimore, MD, USA"
+      orcid: "https://orcid.org/0000-0003-2732-4956"
+  journal: "arXiv e-prints"
+  year: 2026
+  month: 12
+  doi: 10.48550/arXiv.2612.06408
+  identifiers:
+    - type: other
+      value: "arXiv:2612.06408"
+      description: "arXiv eprint (astro-ph.HE)"
+    - type: url
+      value: "https://scixplorer.org/abs/2026arXiv261206408F"
+      description: "NASA ADS entry"
+  url: "https://arxiv.org/abs/2612.06408"
+  keywords:
+    - High Energy Astrophysical Phenomena
+    - Instrumentation and Methods for Astrophysics

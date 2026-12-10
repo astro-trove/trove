@@ -3,8 +3,8 @@ Catalogs Used in TROVE
 
 The table below lists all of the tables we use in TROVE for associating targets with 
 galaxies, (variable) stars (i.e., point sources), and/or AGN. This table will be more 
-up to date than that presented in Franz et al., in prep as our catalogs in use 
-evolve with time. 
+up to date than that presented in `N. Franz, N. Vieira et al. 2026 <https://scixplorer.org/abs/2026arXiv261206408F>`_ 
+as our catalogs in use evolve with time. 
 
 
 .. table:: Summary of Static Catalogs Used in TROVE

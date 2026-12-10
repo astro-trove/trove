@@ -10,7 +10,7 @@ from datetime import datetime, timedelta
 import numpy as np
 from candidate_vetting.vet import run_mpc
 from django.conf import settings
-from django.db.models import OuterRef, Subquery
+from django.db.models import OuterRef, Q, Subquery
 from django.utils import timezone
 from django_tasks import task
 
@@ -75,6 +75,7 @@ def async_associate_targets_nle(
     first_det_tmin: float,
     first_det_tmax: float,
     snr_min: float,
+    atlas_snr_min: float,
     *args, **kwargs,
 ) -> None:
 
@@ -100,6 +101,13 @@ def async_associate_targets_nle(
     if snr_min > 0:
         brightness_error_max = 2.5/np.log(10)/snr_min
         phot_qs = phot_qs.filter(brightness_error__lte=brightness_error_max)
+    # add on filter for SNR for ATLAS forced phot
+    if atlas_snr_min > 0:
+        atlas_brightness_error_max = 2.5/np.log(10)/atlas_snr_min
+        phot_qs = phot_qs.exclude(
+            Q(source_name__in=["ATLAS", "ATLAS FP"])
+            & Q(brightness_error__gt=atlas_brightness_error_max)
+        )
     # subquery for getting the first detection
     first_det_subquery = Subquery(
         phot_qs.order_by("timestamp").values("timestamp")[:1]
@@ -126,11 +134,13 @@ def async_associate_targets_nle(
     )
     if snr_min > 0:
         logger_msg += f" and with first detection SNR > {snr_min}"
+    if atlas_snr_min > 0:
+        logger_msg += f" (and SNR > {atlas_snr_min} for ATLAS forced photometry)"
     logger_msg += "\n"
     logger.info(logger_msg)
 
     # loop through targets
-    new_candidates = create_candidates_from_targets(
+    _ = create_candidates_from_targets(
         seq,
         prob=settings.SKYMAP_PROB_CONTOUR,
         target_ids=target_ids
@@ -222,7 +232,8 @@ def associate_targets_with_nle_async_spawn(
         nle,
         first_det_tmin,
         first_det_tmax,
-        snr_min
+        snr_min,
+        atlas_snr_min,
 ) -> None:
     """Wrapper-esque function which enqueues a task which then itself enqueues (spawns)
     tasks for associating targets with an NLE."""
@@ -231,4 +242,5 @@ def associate_targets_with_nle_async_spawn(
             first_det_tmin,
             first_det_tmax,
             snr_min,
+            atlas_snr_min,
     )

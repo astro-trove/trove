@@ -4,7 +4,7 @@ import logging
 
 from django.core.management.base import BaseCommand
 from django.conf import settings
-from django.db.models import OuterRef, Subquery
+from django.db.models import OuterRef, Q, Subquery
 
 from tom_nonlocalizedevents.models import NonLocalizedEvent
 from tom_dataproducts.models import PhotometryReducedDatum
@@ -61,6 +61,15 @@ class Command(BaseCommand):
             "equal to this value. Set to negative number to impose no SNR "+
             "constraint",
             type=float,
+            default=3,
+        )
+        parser.add_argument(
+            "--atlas-snr-min",
+            help="If only ATLAS forced photometry dections pass other cuts when "+
+            "searching for first detection, ATLAS detections must have SNR greater "+
+            "than or equal to this value. Set to negative number to impose no SNR"+
+            "constraint",
+            type=float,
             default=5,
         )
 
@@ -69,7 +78,8 @@ class Command(BaseCommand):
                prob=settings.SKYMAP_PROB_CONTOUR,
                first_det_tmin=-1,
                first_det_tmax=10,
-               snr_min=5, 
+               snr_min=3,
+               atlas_snr_min=5,
                **kwargs):
         
         # get the specific NLE and NLE time, detection window
@@ -94,6 +104,8 @@ class Command(BaseCommand):
         )
         if snr_min > 0:
             logger_msg += f" and with first detection SNR > {snr_min}"
+        if atlas_snr_min > 0:
+            logger_msg += f" (and SNR > {atlas_snr_min} for ATLAS forced photometry)"
         logger_msg += "\n"
         logger.info(logger_msg)
         tids = get_target_ids_in_prob_credible_region(
@@ -112,6 +124,13 @@ class Command(BaseCommand):
         if snr_min > 0:
             brightness_error_max = 2.5/np.log(10)/snr_min
             phot_qs = phot_qs.filter(brightness_error__lte=brightness_error_max)
+        # add on filter for SNR for ATLAS forced phot
+        if atlas_snr_min > 0:
+            atlas_brightness_error_max = 2.5/np.log(10)/atlas_snr_min
+            phot_qs = phot_qs.exclude(
+                Q(source_name__in=["ATLAS", "ATLAS FP"])
+                & Q(brightness_error__gt=atlas_brightness_error_max)
+            )
         # subquery for getting the first detection
         first_det_subquery = Subquery(
             phot_qs.order_by("timestamp").values("timestamp")[:1]

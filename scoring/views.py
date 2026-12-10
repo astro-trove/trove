@@ -611,7 +611,8 @@ class NonLocalizedEventAssociateTargetsFormView(LoginRequiredMixin, FormView):
         form = super().get_form(*args, **kwargs)
 
         # set a default SNR_min
-        form.fields["snr_min"].initial = 5
+        form.fields["snr_min"].initial = 3
+        form.fields["atlas_snr_min"].initial = 5
 
         # get NLE
         nle_id = self.request.session["nle_id"].split("=")[-1]
@@ -646,6 +647,7 @@ class NonLocalizedEventAssociateTargetsFormView(LoginRequiredMixin, FormView):
         first_det_tmin = form.cleaned_data["first_det_tmin"]
         first_det_tmax = form.cleaned_data["first_det_tmax"]
         snr_min = form.cleaned_data["snr_min"]
+        atlas_snr_min = form.cleaned_data["atlas_snr_min"]
 
         # get the nonlocalized event
         nle = NonLocalizedEvent.objects.filter(id=pk)[0]
@@ -659,16 +661,30 @@ class NonLocalizedEventAssociateTargetsFormView(LoginRequiredMixin, FormView):
         first_det_tmin_toprint = (nle_time + timedelta(days=first_det_tmin)).strftime("%Y-%m-%d %H:%M:%S")
         first_det_tmax_toprint = (nle_time + timedelta(days=first_det_tmax)).strftime("%Y-%m-%d %H:%M:%S")
         if snr_min > 0:
-            messages.info(
-                self.request,
-                f"Searching for targets within the {settings.SKYMAP_PROB_CONTOUR*100:.0f}% "+
-                f"localization of {nle.event_id}, with first detection with "+
-                f"SNR > {snr_min} and between "+
-                f"{first_det_tmin_toprint} and {first_det_tmax_toprint}. This "+
-                "will take a few seconds per target in the localization "+
-                "region; check back later to see if new event candidates have "+
-                "been created!"
-            )
+            if atlas_snr_min > 0:
+                messages.info(
+                    self.request,
+                    f"Searching for targets within the {settings.SKYMAP_PROB_CONTOUR*100:.0f}% "+
+                    f"localization of {nle.event_id}, with first detection with "+
+                    f"SNR > {snr_min} (SNR > {atlas_snr_min} for ATLAS forced photometry) and between "+
+                    f"{first_det_tmin_toprint} and {first_det_tmax_toprint}. This "+
+                    "will take a few seconds per target in the localization "+
+                    "region and runtime scales with the size of the localization; check "+
+                    "back later to see if new event candidates have "+
+                    "been created!"
+                )
+            else:
+                messages.info(
+                    self.request,
+                    f"Searching for targets within the {settings.SKYMAP_PROB_CONTOUR*100:.0f}% "+
+                    f"localization of {nle.event_id}, with first detection with "+
+                    f"SNR > {snr_min} and between "+
+                    f"{first_det_tmin_toprint} and {first_det_tmax_toprint}. This "+
+                    "will take a few seconds per target in the localization "+
+                    "region and runtime scales with the size of the localization; check "+
+                    "back later to see if new event candidates have "+
+                    "been created!"
+                )
         else:
             messages.info(
                 self.request,
@@ -685,7 +701,8 @@ class NonLocalizedEventAssociateTargetsFormView(LoginRequiredMixin, FormView):
             nle,
             first_det_tmin,
             first_det_tmax,
-            snr_min
+            snr_min,
+            atlas_snr_min,
         )
 
         return redirect(
