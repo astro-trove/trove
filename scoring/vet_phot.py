@@ -2,6 +2,7 @@
 Some general functions useful for vetting photometry
 """
 
+import hashlib
 import logging
 from datetime import datetime, timedelta, timezone
 from typing import Iterable, Optional, Tuple
@@ -13,9 +14,12 @@ from astropy.stats import akaike_info_criterion_lsq as info_crit
 from astropy.time import Time
 from candidate_vetting.public_catalogs.phot_catalogs import TNS_Phot
 from django.conf import settings
+from django.core.cache import cache
+from django.db.models import Count, Max
 from scipy.optimize import curve_fit
 from tom_antares.antares import AntaresDataService
 from tom_dataproducts.models import PhotometryReducedDatum
+from tom_targets.models import TargetExtra
 from tom_nonlocalizedevents.models import EventSequence, NonLocalizedEvent
 
 from trove_targets.templatetags.photometry_extras import error_to_snr
@@ -1130,3 +1134,31 @@ def basic_light_curve_metrics(target_id: int) -> Optional[dict]:
         peak_time=peak_time,
         decay_rate=decay_rate,
     )
+
+
+# light curve metrics only change with the cache key, so this just ages out
+# keys for targets nobody is looking at anymore
+BASIC_LC_CACHE_TIMEOUT = 7 * 24 * 3600  # seconds
+# distinguishes "not cached" from a cached None (a target with no detections)
+BASIC_LC_CACHE_MISS = object()
+
+
+def cached_basic_light_curve_metrics(target):
+    """`basic_light_curve_metrics` for this target, cached until its
+    photometry, redshift or host galaxies change"""
+    phot = PhotometryReducedDatum.objects.filter(target_id=target.id).aggregate(
+        n=Count("id"), last_id=Max("id"), last_time=Max("timestamp")
+    )
+    hosts = TargetExtra.objects.filter(
+        target_id=target.id, key="Host Galaxies"
+    ).values_list("value", flat=True).first()
+    fingerprint = hashlib.sha256(
+        repr((phot, target.redshift, hosts)).encode()
+    ).hexdigest()
+    key = f"basic_lc_metrics:{target.id}:{fingerprint}"
+
+    metrics = cache.get(key, BASIC_LC_CACHE_MISS)
+    if metrics is BASIC_LC_CACHE_MISS:
+        metrics = basic_light_curve_metrics(target.id)
+        cache.set(key, metrics, BASIC_LC_CACHE_TIMEOUT)
+    return metrics
