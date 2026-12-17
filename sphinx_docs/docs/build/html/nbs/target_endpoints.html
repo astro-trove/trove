@@ -1,0 +1,735 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Target Endpoints &#8212; TROVE</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-new-tab-link.css?v=d87cb1ac" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'nbs/target_endpoints';</script>
+    <script src="../_static/dynamic_urls.js?v=5f038d73"></script>
+    <link rel="canonical" href="https://trove.as.arizona.edu/nbs/target_endpoints.html" />
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Developer Documentation" href="../dev.html" />
+    <link rel="prev" title="Basic Usage" href="basic_usage.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/trove_logo.jpeg" class="logo__image only-light" alt="TROVE - Home"/>
+    <img src="../_static/trove_logo.jpeg" class="logo__image only-dark pst-js-only" alt="TROVE - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Home</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Welcome to TROVE’s documentation!</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rules.html">Rules for using TROVE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../details.html">Web App Details</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scoringexplained.html">How Scoring Works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../catalogs.html">Catalogs Used in TROVE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../updatingredshifts.html">Submitting Galaxy Spec-z’s</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../api.html">API Docs</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="basic_usage.html">Example Notebook</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Target Endpoints Notebook</a></li>
+<li class="toctree-l2"><a class="reference external" href="https://trove.as.arizona.edu/api/docs" rel="noreferrer" target="_blank">API Reference</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../dev.html">Developer Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">FAQ &amp; Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citations.html">Publications &amp; Citing TROVE</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/astro-trove/trove" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/astro-trove/trove/issues/new?title=Issue%20on%20page%20%2Fnbs/target_endpoints.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/nbs/target_endpoints.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Target Endpoints</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Imports-&amp;-Useful-Variables">Imports &amp; Useful Variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Candidate-Host-Galaxies">Candidate Host Galaxies</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Associated-AGN">Associated AGN</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Point-Source-Score-&amp;-Minor-Planet-Matches">Point Source Score &amp; Minor Planet Matches</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Photometry">Photometry</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Light-Curve-Metrics">Light Curve Metrics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Uploading-Photometry">Uploading Photometry</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Comments">Comments</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="Target-Endpoints">
+<h1>Target Endpoints<a class="headerlink" href="#Target-Endpoints" title="Link to this heading">#</a></h1>
+<p>This notebook shows how to use the TROVE API to get information about a specific target: its candidate host galaxies, associated AGN, photometry, light curve metrics, point source and minor planet checks, and comments. It also shows how to upload photometry and post comments.</p>
+<p>Like the <a class="reference internal" href="basic_usage.html"><span class="doc">Basic Usage</span></a> notebook, it assumes you have the <code class="docutils literal notranslate"><span class="pre">requests</span></code>, <code class="docutils literal notranslate"><span class="pre">pandas</span></code>, and <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> packages installed and the following environment variable defined</p>
+<p><code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">TROVE_TOKEN=&lt;your_api_token&gt;</span></code> (from <a class="reference external" href="https://trove.as.arizona.edu/users/profile/" rel="noreferrer" target="_blank">https://trove.as.arizona.edu/users/profile/</a>)</p>
+<p>All of the target endpoints are at <code class="docutils literal notranslate"><span class="pre">https://trove.as.arizona.edu/api/target/&lt;name&gt;/...</span></code>, where <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;</span></code> is the target’s name or any of its aliases (e.g. its TNS or ZTF name). Capitalization doesn’t matter. You can only access targets you have permission to view on the TROVE website; any other name returns a 404 error.</p>
+<section id="Imports-&amp;-Useful-Variables">
+<h2>Imports &amp; Useful Variables<a class="headerlink" href="#Imports-&-Useful-Variables" title="Link to this heading">#</a></h2>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">time</span><span class="w"> </span><span class="kn">import</span> <span class="n">strftime</span>
+
+<span class="n">trove_url</span> <span class="o">=</span> <span class="s2">"https://trove.as.arizona.edu/api"</span>
+<span class="n">token</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"TROVE_TOKEN"</span><span class="p">)</span>
+<span class="n">headers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"accept"</span><span class="p">:</span> <span class="s2">"*/*"</span><span class="p">,</span> <span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="n">token</span><span class="si">}</span><span class="s2">"</span><span class="p">}</span>
+
+<span class="n">target_name</span> <span class="o">=</span> <span class="s2">"AT2017gfo"</span>  <span class="c1"># the kilonova counterpart to GW170817</span>
+</pre></div>
+</div>
+</div>
+<p>Every request below has the same form, so here’s a small helper that makes the request, raises an error if it failed (e.g. a 404 for a misspelled target name), and returns the JSON response.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="n">endpoint</span><span class="p">,</span> <span class="o">**</span><span class="n">params</span><span class="p">):</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">trove_url</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">endpoint</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">params</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">)</span>
+    <span class="n">response</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Candidate-Host-Galaxies">
+<h2>Candidate Host Galaxies<a class="headerlink" href="#Candidate-Host-Galaxies" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">hosts</span></code> endpoint returns the candidate host galaxies of a target, sorted by their probability of chance coincidence (Pcc). By default, these are the host galaxies TROVE saved when it vetted the target, which are the ones shown on the target’s page.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">hosts</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"target/</span><span class="si">{</span><span class="n">target_name</span><span class="si">}</span><span class="s2">/hosts"</span><span class="p">))</span>
+<span class="n">hosts</span><span class="p">[[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"catalog"</span><span class="p">,</span> <span class="s2">"ra"</span><span class="p">,</span> <span class="s2">"dec"</span><span class="p">,</span> <span class="s2">"offset"</span><span class="p">,</span> <span class="s2">"pcc"</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">,</span> <span class="s2">"z_type"</span><span class="p">,</span> <span class="s2">"lumdist"</span><span class="p">]]</span>
+</pre></div>
+</div>
+</div>
+<p>The columns are the same as the <a class="reference external" href="https://trove.as.arizona.edu/api/docs" rel="noreferrer" target="_blank">catalog endpoints</a>. <code class="docutils literal notranslate"><span class="pre">offset</span></code> is the angular separation from the target in arcseconds, <code class="docutils literal notranslate"><span class="pre">lumdist</span></code> is the luminosity distance in Mpc, and <code class="docutils literal notranslate"><span class="pre">catalog</span></code> is the galaxy catalog each host came from. Missing values are <code class="docutils literal notranslate"><span class="pre">null</span></code> (<code class="docutils literal notranslate"><span class="pre">None</span></code> in python).</p>
+<p>TROVE’s galaxy catalogs are occasionally updated. If you think the saved host galaxies are out of date, add <code class="docutils literal notranslate"><span class="pre">saved=false</span></code> to rerun the host galaxy search. This doesn’t change what’s saved in TROVE.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">hosts_now</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"target/</span><span class="si">{</span><span class="n">target_name</span><span class="si">}</span><span class="s2">/hosts"</span><span class="p">,</span> <span class="n">saved</span><span class="o">=</span><span class="s2">"false"</span><span class="p">))</span>
+<span class="n">hosts_now</span><span class="p">[[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"catalog"</span><span class="p">,</span> <span class="s2">"offset"</span><span class="p">,</span> <span class="s2">"pcc"</span><span class="p">]]</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Associated-AGN">
+<h2>Associated AGN<a class="headerlink" href="#Associated-AGN" title="Link to this heading">#</a></h2>
+<p>Similarly, the <code class="docutils literal notranslate"><span class="pre">agn</span></code> endpoint returns any AGN within 2” of the target, nearest first. It also accepts <code class="docutils literal notranslate"><span class="pre">saved=false</span></code>. An empty list means the target has no associated AGN (or hasn’t been vetted yet).</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"target/</span><span class="si">{</span><span class="n">target_name</span><span class="si">}</span><span class="s2">/agn"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Point-Source-Score-&amp;-Minor-Planet-Matches">
+<h2>Point Source Score &amp; Minor Planet Matches<a class="headerlink" href="#Point-Source-Score-&-Minor-Planet-Matches" title="Link to this heading">#</a></h2>
+<p>TROVE also checks whether a target is consistent with a known star or a known asteroid, independent of any gravitational wave or other poorly localized event.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">ps_score</span></code> endpoint returns the point source score: 0 if the target is within 2” of a known star or variable star, and 1 if it isn’t. If it’s 0, <code class="docutils literal notranslate"><span class="pre">matches</span></code> lists the stars it matches.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"target/</span><span class="si">{</span><span class="n">target_name</span><span class="si">}</span><span class="s2">/ps_score"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">mpc_match</span></code> endpoint returns the matching minor planet from the Minor Planet Center, if there is one. <code class="docutils literal notranslate"><span class="pre">name</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code> if there’s no match, and the whole response is <code class="docutils literal notranslate"><span class="pre">None</span></code> if TROVE hasn’t checked the target yet.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"target/</span><span class="si">{</span><span class="n">target_name</span><span class="si">}</span><span class="s2">/mpc_match"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Photometry">
+<h2>Photometry<a class="headerlink" href="#Photometry" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">photometry</span></code> endpoint returns all of the photometry TROVE has for a target, exactly as it is stored, with no cleaning or filtering of bad data. Each point has <code class="docutils literal notranslate"><span class="pre">jd</span></code>, <code class="docutils literal notranslate"><span class="pre">telescope</span></code>, <code class="docutils literal notranslate"><span class="pre">filter</span></code>, <code class="docutils literal notranslate"><span class="pre">magnitude</span></code>, <code class="docutils literal notranslate"><span class="pre">error</span></code>, and <code class="docutils literal notranslate"><span class="pre">limit</span></code>. Detections have a <code class="docutils literal notranslate"><span class="pre">magnitude</span></code>; non-detections have a <code class="docutils literal notranslate"><span class="pre">limit</span></code> (the upper limit magnitude) instead.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">phot</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"target/</span><span class="si">{</span><span class="n">target_name</span><span class="si">}</span><span class="s2">/photometry"</span><span class="p">))</span>
+<span class="n">phot</span><span class="p">[</span><span class="s2">"mjd"</span><span class="p">]</span> <span class="o">=</span> <span class="n">phot</span><span class="o">.</span><span class="n">jd</span> <span class="o">-</span> <span class="mf">2400000.5</span>
+<span class="n">phot</span>
+</pre></div>
+</div>
+</div>
+<p>You can also select only some of the photometry, with any combination of</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">filter</span></code>: a comma-separated list of filter names. These must exactly match the stored filter names, which differ between sources (e.g. “g”, “g-ZTF”, “o”).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">telescope</span></code>: a comma-separated list of telescope names. These match any telescope name containing them, ignoring capitalization, so “ztf” matches “ZTF DR24”.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">min_mjd</span></code> and <code class="docutils literal notranslate"><span class="pre">max_mjd</span></code>: only return photometry taken within this MJD range.</p></li>
+</ul>
+<p>For example, to plot the r- and i-band light curve in the first two weeks after GW170817 (MJD 57982.53):</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">t_gw</span> <span class="o">=</span> <span class="mf">57982.53</span>
+<span class="n">phot</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">get</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"target/</span><span class="si">{</span><span class="n">target_name</span><span class="si">}</span><span class="s2">/photometry"</span><span class="p">,</span>
+    <span class="nb">filter</span><span class="o">=</span><span class="s2">"r,i"</span><span class="p">,</span>
+    <span class="n">min_mjd</span><span class="o">=</span><span class="n">t_gw</span><span class="p">,</span>
+    <span class="n">max_mjd</span><span class="o">=</span><span class="n">t_gw</span> <span class="o">+</span> <span class="mi">14</span><span class="p">,</span>
+<span class="p">))</span>
+<span class="n">phot</span><span class="p">[</span><span class="s2">"dt"</span><span class="p">]</span> <span class="o">=</span> <span class="n">phot</span><span class="o">.</span><span class="n">jd</span> <span class="o">-</span> <span class="mf">2400000.5</span> <span class="o">-</span> <span class="n">t_gw</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">filt</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"r"</span><span class="p">,</span> <span class="s2">"tab:red"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"i"</span><span class="p">,</span> <span class="s2">"tab:brown"</span><span class="p">)]:</span>
+    <span class="n">dets</span> <span class="o">=</span> <span class="n">phot</span><span class="p">[(</span><span class="n">phot</span><span class="p">[</span><span class="s2">"filter"</span><span class="p">]</span> <span class="o">==</span> <span class="n">filt</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">phot</span><span class="o">.</span><span class="n">magnitude</span><span class="o">.</span><span class="n">notna</span><span class="p">()]</span>
+    <span class="n">lims</span> <span class="o">=</span> <span class="n">phot</span><span class="p">[(</span><span class="n">phot</span><span class="p">[</span><span class="s2">"filter"</span><span class="p">]</span> <span class="o">==</span> <span class="n">filt</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">phot</span><span class="o">.</span><span class="n">limit</span><span class="o">.</span><span class="n">notna</span><span class="p">()]</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">errorbar</span><span class="p">(</span><span class="n">dets</span><span class="o">.</span><span class="n">dt</span><span class="p">,</span> <span class="n">dets</span><span class="o">.</span><span class="n">magnitude</span><span class="p">,</span> <span class="n">yerr</span><span class="o">=</span><span class="n">dets</span><span class="o">.</span><span class="n">error</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">filt</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">lims</span><span class="o">.</span><span class="n">dt</span><span class="p">,</span> <span class="n">lims</span><span class="o">.</span><span class="n">limit</span><span class="p">,</span> <span class="s2">"v"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">invert_yaxis</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Days since GW170817"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Magnitude"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Light-Curve-Metrics">
+<h2>Light Curve Metrics<a class="headerlink" href="#Light-Curve-Metrics" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">lc_metrics</span></code> endpoint returns the light curve metrics shown on the target’s photometry tab. These are measured from the target’s own estimated start time, <span class="math notranslate nohighlight">\(t_0\)</span>, independent of any gravitational wave or other poorly localized event:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">t0</span></code>: the estimated start time (MJD), the midpoint of the last non-detection and the first detection</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">t0_is_fallback</span></code>: <code class="docutils literal notranslate"><span class="pre">True</span></code> if there was no non-detection before the first detection, so <code class="docutils literal notranslate"><span class="pre">t0</span></code> was instead set 1 day before it</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lum</span></code>: the peak luminosity (erg/s), <code class="docutils literal notranslate"><span class="pre">None</span></code> if the target has no distance</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">peak_time</span></code>: the rise time from <code class="docutils literal notranslate"><span class="pre">t0</span></code> to peak (days)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">decay_rate</span></code>: the decay rate after peak (mag/day)</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">peak_time</span></code> and <code class="docutils literal notranslate"><span class="pre">decay_rate</span></code> are <code class="docutils literal notranslate"><span class="pre">None</span></code> if the light curve can’t be fit, and the whole response is <code class="docutils literal notranslate"><span class="pre">None</span></code> if the target has no detections.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"target/</span><span class="si">{</span><span class="n">target_name</span><span class="si">}</span><span class="s2">/lc_metrics"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Uploading-Photometry">
+<h2>Uploading Photometry<a class="headerlink" href="#Uploading-Photometry" title="Link to this heading">#</a></h2>
+<p>To upload photometry, use the <code class="docutils literal notranslate"><span class="pre">upload</span></code> endpoint, which is also covered in the <a class="reference internal" href="basic_usage.html"><span class="doc">Basic Usage</span></a> notebook. If there’s already a target within 2” of the RA and Dec you give, the photometry is added to that target (and the name is added as an alias if it’s new); otherwise, a new target is created.</p>
+<p>Each photometry point needs a <code class="docutils literal notranslate"><span class="pre">jd</span></code>, <code class="docutils literal notranslate"><span class="pre">telescope</span></code>, and <code class="docutils literal notranslate"><span class="pre">filter</span></code>, plus either a <code class="docutils literal notranslate"><span class="pre">magnitude</span></code> (and optionally an <code class="docutils literal notranslate"><span class="pre">error</span></code>) for a detection, or a <code class="docutils literal notranslate"><span class="pre">limit</span></code> for a non-detection. This is the same format the <code class="docutils literal notranslate"><span class="pre">photometry</span></code> endpoint returns, so you can download photometry from TROVE and upload it again unchanged.</p>
+<p>Please <strong>do not</strong> change the RA, Dec in the example below! It creates a test target, which we use for the rest of this notebook.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">test_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"test_api_</span><span class="si">{</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'%y%m</span><span class="si">%d</span><span class="s1">_%H%M%S'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>  <span class="c1"># timestamp, for easy cleanup of test targets later</span>
+
+<span class="n">target_data</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span>
+        <span class="s2">"name"</span><span class="p">:</span> <span class="n">test_name</span><span class="p">,</span>
+        <span class="s2">"ra"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="s2">"dec"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="s2">"photometry"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">{</span><span class="s2">"jd"</span><span class="p">:</span> <span class="mf">2461133.3933751667</span><span class="p">,</span> <span class="s2">"telescope"</span><span class="p">:</span> <span class="s2">"TEST"</span><span class="p">,</span> <span class="s2">"filter"</span><span class="p">:</span> <span class="s2">"r"</span><span class="p">,</span> <span class="s2">"limit"</span><span class="p">:</span> <span class="mf">23.1</span><span class="p">},</span>
+            <span class="p">{</span><span class="s2">"jd"</span><span class="p">:</span> <span class="mf">2461134.3933751667</span><span class="p">,</span> <span class="s2">"telescope"</span><span class="p">:</span> <span class="s2">"TEST"</span><span class="p">,</span> <span class="s2">"filter"</span><span class="p">:</span> <span class="s2">"r"</span><span class="p">,</span> <span class="s2">"magnitude"</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="s2">"error"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">},</span>
+            <span class="p">{</span><span class="s2">"jd"</span><span class="p">:</span> <span class="mf">2461135.3933751667</span><span class="p">,</span> <span class="s2">"telescope"</span><span class="p">:</span> <span class="s2">"TEST"</span><span class="p">,</span> <span class="s2">"filter"</span><span class="p">:</span> <span class="s2">"g"</span><span class="p">,</span> <span class="s2">"magnitude"</span><span class="p">:</span> <span class="mf">19.8</span><span class="p">,</span> <span class="s2">"error"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">},</span>
+        <span class="p">],</span>
+    <span class="p">}</span>
+<span class="p">]</span>
+
+<span class="k">assert</span> <span class="n">target_data</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"ra"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span>
+<span class="k">assert</span> <span class="n">target_data</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"dec"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span>
+
+<span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">trove_url</span><span class="si">}</span><span class="s2">/target/upload"</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="n">target_data</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">)</span>
+<span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<p>The response has the TROVE IDs of the uploaded targets. Then we can check that the photometry was uploaded:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"target/</span><span class="si">{</span><span class="n">test_name</span><span class="si">}</span><span class="s2">/photometry"</span><span class="p">,</span> <span class="n">telescope</span><span class="o">=</span><span class="s2">"TEST"</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Comments">
+<h2>Comments<a class="headerlink" href="#Comments" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">comments</span></code> endpoint returns all of the comments on a target, oldest first.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"target/</span><span class="si">{</span><span class="n">target_name</span><span class="si">}</span><span class="s2">/comments"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>To add a comment, send a POST request to the same endpoint with the text of the comment (max 3000 characters). It’s posted under your TROVE username and returns the new comment. Here we comment on the test target, so we don’t add test comments to a real target:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">trove_url</span><span class="si">}</span><span class="s2">/target/</span><span class="si">{</span><span class="n">test_name</span><span class="si">}</span><span class="s2">/comments"</span><span class="p">,</span>
+    <span class="n">json</span><span class="o">=</span><span class="p">{</span><span class="s2">"comment"</span><span class="p">:</span> <span class="s2">"Test comment from the TROVE API example notebook"</span><span class="p">},</span>
+    <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"target/</span><span class="si">{</span><span class="n">test_name</span><span class="si">}</span><span class="s2">/comments"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="basic_usage.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Basic Usage</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../dev.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Developer Documentation</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Imports-&amp;-Useful-Variables">Imports &amp; Useful Variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Candidate-Host-Galaxies">Candidate Host Galaxies</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Associated-AGN">Associated AGN</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Point-Source-Score-&amp;-Minor-Planet-Matches">Point Source Score &amp; Minor Planet Matches</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Photometry">Photometry</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Light-Curve-Metrics">Light Curve Metrics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Uploading-Photometry">Uploading Photometry</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Comments">Comments</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By TROVE Collaboration
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, TROVE Collaboration.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
