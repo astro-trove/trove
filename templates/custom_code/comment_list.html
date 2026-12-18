@@ -18,7 +18,7 @@
           <a href="{% url 'comment-delete' comment.id %}" class="btn btn-sm btn-danger float-end">✖</a>
         {% endif %}
       </small>
-      <p class="me-1 text-break">{{ comment.comment }}</p> <!-- the text-break css class wraps the comments and prevents overflow -->
+      <p class="me-1 text-break">{{ comment.comment|urlize }}</p> <!-- the text-break css class wraps the comments and prevents overflow -->
     </div>
   </li>
   {% empty %}

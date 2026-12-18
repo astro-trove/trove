@@ -10,7 +10,7 @@ from astropy.time import Time
 
 from django.conf import settings
 from django.contrib import messages
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.core.cache import cache
 from django.core.paginator import Paginator
 from django.db import IntegrityError
@@ -23,7 +23,7 @@ from django.http import (
     QueryDict,
 )
 from django_filters.views import FilterView
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.dateparse import parse_date
 from django.utils.http import url_has_allowed_host_and_scheme, urlencode
@@ -71,6 +71,7 @@ from trove_nonlocalizedevents.templatetags.skymap_extras import (
     skymap
 )
 
+from trove_targets.astrocolibri import ingest_event_task as astrocolibri_ingest_event_task
 from trove_targets.models import Target
 
 logger = logging.getLogger(__name__)
@@ -1018,6 +1019,38 @@ class RefreshCandidateList(LoginRequiredMixin, View):
         url = reverse("trove_nonlocalizedevents:event-candidates")
         if query_string:
             url += f"?{query_string}"
+        return redirect(url)
+
+
+class QueryAstroColibriView(LoginRequiredMixin, UserPassesTestMixin, View):
+    """
+    Superusers only: queue an Astro-COLIBRI query for the follow-up candidates of
+    an event. Each query uses one of our daily Astro-COLIBRI API requests, so the
+    button has a per-event cooldown.
+    """
+
+    def test_func(self):
+        return self.request.user.is_superuser
+
+    def post(self, request, *args, **kwargs):
+        nle = get_object_or_404(NonLocalizedEvent, id=request.POST.get("nonlocalizedevent"))
+        cooldown_cache_key = f"{settings.ASTROCOLIBRI_COOLDOWN_KEY}_{nle.id}"
+        cooldown_minutes = settings.ASTROCOLIBRI_COOLDOWN_PERIOD / 60
+        if cache.get(cooldown_cache_key):
+            messages.warning(
+                request,
+                f"Astro-COLIBRI was queried for {nle.event_id} less than {cooldown_minutes:.0f} "
+                "minutes ago. Please try again later.",
+            )
+        else:
+            cache.set(cooldown_cache_key, True, timeout=settings.ASTROCOLIBRI_COOLDOWN_PERIOD)
+            astrocolibri_ingest_event_task.enqueue(nle.event_id)
+            messages.success(
+                request,
+                f"Queued an Astro-COLIBRI query for {nle.event_id}. New candidates, photometry "
+                "and comments will appear once it finishes.",
+            )
+        url = reverse("trove_nonlocalizedevents:event-candidates") + f"?nonlocalizedevent={nle.id}"
         return redirect(url)
 
 
