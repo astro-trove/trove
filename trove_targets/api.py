@@ -568,7 +568,7 @@ def get_mpc_match(request, name:str):
     match_date = _clean(te.get("mpc_match_date")) if match_name else None
     return {
         "name": match_name,
-        "separation": float(sep[1:-1]) if sep is not None else None,
+        "separation": float(sep.strip('[').strip(']')) if sep is not None else None,
         "date": match_date,
     }
 
