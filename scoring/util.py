@@ -237,7 +237,7 @@ def get_event_candidate_scores(
 
     val_not_score_keys = VAL_NOT_SCORE_KEYS
 
-    # exclude keys thathave special cases like
+    # exclude keys that have special cases like
     # 1. keys that describe a derived metric rather than a score directly
     # 2. keys that are in the target extra instead of scorefactor table
     # 3. the KilonovaScorer key, since it only gets applied to KN
@@ -317,9 +317,11 @@ def get_event_candidate_scores(
             # each vetting mode saves its score factors under its own EM model, and
             # model-independent factors are shared under "basic"; the model's own
             # factors take precedence
-            sf_dict = {**sf_by_model.get("basic", {}), **sf_by_model.get(transient, {})}
+            basic_sf = sf_by_model.get("basic", {})
+            model_sf = sf_by_model.get(transient, {})
+            sf_dict = {**basic_sf, **model_sf}
 
-            # Extract values that need special handling
+            # extract values that need special handling
             val_dict = {
                 _phot_score_key(subscore_key): sf_dict[subscore_key]
                 for subscore_key, param_range_key in val_not_score_keys.items()
@@ -335,12 +337,12 @@ def get_event_candidate_scores(
             agn_score = sf_dict.get("agn_score")
 
             if include_subscores:
-                for key in sf_dict:
-                    if key in exclude_keys: continue
+                for key in basic_sf:
+                    if key in exclude_keys or key in model_sf:
+                        continue
                     if key == "agn_score" and not agn_counts_toward(transient, agn_toggle):
                         continue
-                    # keys shared by several EM models keep the first model's value
-                    ec.subscores.setdefault(key, sf_dict[key])
+                    ec.subscores.setdefault(key, basic_sf[key])
 
             # handle the agn and PS scores, whose behaviour changes based on the
             # expected transient type
@@ -362,12 +364,18 @@ def get_event_candidate_scores(
                 and param_range_key in param_ranges
             }
 
+            # score factors saved when doing transient-dependent vetting
+            model_subscores = {
+                key: model_sf[key] for key in model_sf if key not in exclude_keys
+            }
+
+            # other subscores
             other_subscores = dict(
                 classification_score = class_score
             )
 
             if include_subscores:
-                ec.subscores[transient] = phot_subscores | other_subscores
+                ec.subscores[transient] = phot_subscores | model_subscores | other_subscores
 
             # ONLY "KN" can use KilonovaSCORER
             kn = sf_dict.get(KILONOVA_SCORE_KEY)

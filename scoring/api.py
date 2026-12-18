@@ -43,6 +43,7 @@ def _compute_scores(ecs):
                 },
                 "score": ec.score,
                 "subscores": ec.subscores,
+                "kilonova_scorer_subscore": ec.kilonova_score,
             }
             for ec in ecs_with_scores
         ]
