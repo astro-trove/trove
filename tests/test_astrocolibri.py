@@ -419,6 +419,7 @@ class TestQueryAstroColibriView:
 
     def _post(self, superuser=True, cooldown=False):
         from django.test import RequestFactory
+
         from trove_nonlocalizedevents import views
 
         request = RequestFactory().post("/", {"nonlocalizedevent": "12"})

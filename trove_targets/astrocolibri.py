@@ -24,6 +24,8 @@ import re
 from datetime import datetime, timedelta
 from datetime import timezone as dt_timezone
 
+from astrocolibri import Client
+from astrocolibri.exceptions import AstrocolibriError, AstrocolibriNotFoundError
 from django.conf import settings
 from django.contrib.auth.models import User
 from django.contrib.contenttypes.models import ContentType
@@ -31,9 +33,6 @@ from django.db import IntegrityError, transaction
 from django.utils import timezone
 from django_comments.models import Comment
 from django_tasks import task
-
-from astrocolibri import Client
-from astrocolibri.exceptions import AstrocolibriError, AstrocolibriNotFoundError
 from tom_dataproducts.models import PhotometryReducedDatum
 from tom_targets.models import TargetName
 from tom_targets.utils import cone_search_filter

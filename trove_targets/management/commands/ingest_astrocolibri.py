@@ -5,6 +5,7 @@ GW events and ingests them into TROVE. See trove_targets/astrocolibri.py.
 Each event is one request against the daily Astro-COLIBRI API quota.
 """
 import argparse
+import logging
 
 from astrocolibri.exceptions import (
     AstrocolibriAuthError,
@@ -16,7 +17,6 @@ from django.core.management.base import BaseCommand
 from trove_targets.astrocolibri import ingest_event, ingest_event_task
 from trove_targets.management.commands.query_antares_gw import get_active_gw_events
 
-import logging
 logger = logging.getLogger(__name__)
 
 
