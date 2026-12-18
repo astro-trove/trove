@@ -170,6 +170,19 @@ class TestMatching:
         assert created
         assert Target.call_args.kwargs["name"] == "J16315040-6931442"
 
+    @pytest.mark.parametrize("name", ["FRB 20250206A", "FRB20250206A"])
+    def test_creates_new_frb_target_with_its_iau_name(self, ac, cand, name):
+        cand.update(name=name, kind="frb")
+        with patch.object(ac, "cone_search_filter") as cone, patch.object(ac, "Target") as Target:
+            cone.return_value.order_by.return_value.first.return_value = None
+            _, created = ac.match_or_create_target(cand)
+        assert created
+        assert Target.call_args.kwargs["name"] == name
+
+    def test_generated_frb_like_name_gets_coordinate_name(self, ac, cand):
+        cand.update(name="FRB 20250206A", name_generated=True)
+        assert ac.candidate_frb_name(cand) is None
+
     def test_no_position_and_no_name_match(self, ac, cand):
         cand["ra"] = cand["dec"] = None
         with patch.object(ac, "cone_search_filter") as cone, patch.object(ac, "Target") as Target:

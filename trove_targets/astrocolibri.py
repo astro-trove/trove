@@ -55,6 +55,8 @@ COMMENT_MAX_LENGTH = getattr(settings, "COMMENT_MAX_LENGTH", 3000)
 
 # a TNS name, with or without its prefix (e.g., "AT 2025ber", "SN2025abc", "2025ber")
 TNS_NAME_REGEX = re.compile(r"^(AT|SN|TDE|FRB|)\s*(\d{4}[a-z]{2,4})$")
+# an IAU FRB name, e.g., "FRB 20250206A", which we keep as it is
+FRB_NAME_REGEX = re.compile(r"^FRB\s*\d{8}[A-Za-z]+$")
 
 VERDICTS = {
     "reported": "reports it as a new candidate",
@@ -228,7 +230,7 @@ def match_or_create_target(cand):
 
     target = Target(
         # the Astro-COLIBRI name is still added as an alias
-        name=tns_name or coordinate_name(ra, dec),
+        name=tns_name or candidate_frb_name(cand) or coordinate_name(ra, dec),
         type="SIDEREAL",
         ra=ra,
         dec=dec,
@@ -254,6 +256,14 @@ def coordinate_name(ra, dec):
     degrees, rest = divmod(dec_tenths, 36000)
     arcmin, tenths = divmod(rest, 600)
     return f"J{hours:02d}{minutes:02d}{hundredths:04d}{sign}{degrees:02d}{arcmin:02d}{tenths:03d}"
+
+
+def candidate_frb_name(cand):
+    """The candidate's IAU FRB name as Astro-COLIBRI gives it (e.g., "FRB 20250206A"), or None"""
+    if cand.get("name_generated"):
+        return None
+    name = (cand.get("name") or "").strip()
+    return name if FRB_NAME_REGEX.match(name) else None
 
 
 def candidate_tns_name(cand):
