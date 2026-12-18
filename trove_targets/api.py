@@ -565,10 +565,11 @@ def get_mpc_match(request, name:str):
 
     match_name = _clean(te.get("mpc_match_name"))
     sep = _clean(te.get("mpc_match_sep")) if match_name else None
+    match_date = _clean(te.get("mpc_match_date")) if match_name else None
     return {
         "name": match_name,
-        "separation": float(sep) if sep is not None else None,
-        "date": _clean(te.get("mpc_match_date")) if match_name else None,
+        "separation": float(sep[1:-1]) if sep is not None else None,
+        "date": match_date,
     }
 
 def _comment_out(comment):
