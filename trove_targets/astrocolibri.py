@@ -33,7 +33,7 @@ from django_comments.models import Comment
 from django_tasks import task
 
 from astrocolibri import Client
-from astrocolibri.exceptions import AstrocolibriNotFoundError
+from astrocolibri.exceptions import AstrocolibriError, AstrocolibriNotFoundError
 from tom_dataproducts.models import PhotometryReducedDatum
 from tom_targets.models import TargetName
 from tom_targets.utils import cone_search_filter
@@ -141,7 +141,11 @@ def ingest_event(event_id, lookback_days_nle=10):
 @task(queue_name="astrocolibri", priority=settings.PRIORITY_MID, backend=settings.TASK_BACKEND)
 def ingest_event_task(event_id, lookback_days_nle=10):
     """django_tasks wrapper around ingest_event"""
-    ingest_event(event_id, lookback_days_nle=lookback_days_nle)
+    try:
+        ingest_event(event_id, lookback_days_nle=lookback_days_nle)
+    except AstrocolibriError as error:
+        # no uid, unknown uid, quota used up or a server error
+        logger.error(f"Astro-COLIBRI query for {event_id} failed: {error}")
 
 
 ## ingesting one candidate
