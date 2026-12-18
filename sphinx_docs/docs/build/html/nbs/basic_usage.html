@@ -56,7 +56,7 @@
     <link rel="icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Developer Documentation" href="../dev.html" />
+    <link rel="next" title="Target Endpoints" href="target_endpoints.html" />
     <link rel="prev" title="API Docs" href="../api.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -163,6 +163,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../updatingredshifts.html">Submitting Galaxy Spec-z’s</a></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../api.html">API Docs</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">Example Notebook</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target_endpoints.html">Target Endpoints Notebook</a></li>
 <li class="toctree-l2"><a class="reference external" href="https://trove.as.arizona.edu/api/docs" rel="noreferrer" target="_blank">API Reference</a></li>
 </ul>
 </details></li>
@@ -387,7 +388,7 @@
 <section id="Imports-&amp;-Useful-Variables">
 <h2>Imports &amp; Useful Variables<a class="headerlink" href="#Imports-&-Useful-Variables" title="Link to this heading">#</a></h2>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
@@ -435,11 +436,13 @@
  &#39;nonlocalizedevent&#39;: {&#39;id&#39;: 21085,
   &#39;event_id&#39;: &#39;GW190814&#39;,
   &#39;event_type&#39;: &#39;GW&#39;},
- &#39;score&#39;: {&#39;KN&#39;: 0.5441244282667317},
+ &#39;score&#39;: {&#39;KN&#39;: 0.2638503105339218},
  &#39;subscores&#39;: {&#39;ps_score&#39;: 1.0,
   &#39;mpc_score&#39;: 1,
+  &#39;host_distance_score&#39;: 0.48490804093173595,
   &#39;skymap_score&#39;: 0.5441244282667317,
-  &#39;KN&#39;: {&#39;classification_score&#39;: 1}}}
+  &#39;KN&#39;: {&#39;predetection_score&#39;: 1.0, &#39;classification_score&#39;: 1}},
+ &#39;kilonova_scorer_subscore&#39;: 0.41947280000000015}
 </pre></div></div>
 </div>
 <p>Which is the highest scoring candidate. The dictionary has a few important keys</p>
@@ -449,10 +452,11 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">nonlocalizedevent</span></code>: A dictionary with information about the NLE</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">score</span></code>: A dictionary with keys for different scoring algorithms. For NS bearing GW events this will always have the key “KN”. For SSM events it may also have keys for “KN-in-SN” and “super-KN” vetting algorithms.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">subscores</span></code>: A dictionary with keys for different subscores, such as the skymap score, host distance score, and so on.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kilonova_scorer_subscore</span></code>: The KilonovaSCORER subscore for the photometry</p></li>
 </ol>
 <p>But, we can also get the lowest scoring candidate:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">scores</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
@@ -460,32 +464,33 @@
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-{&#39;id&#39;: 3089,
- &#39;target&#39;: {&#39;id&#39;: 41709244,
-  &#39;name&#39;: &#39;AT2019nuy&#39;,
-  &#39;ra&#39;: 12.7099877991,
-  &#39;dec&#39;: -25.4915413351,
-  &#39;tns_redshift&#39;: None,
-  &#39;tns_classification&#39;: None},
+{&#39;id&#39;: 8420,
+ &#39;target&#39;: {&#39;id&#39;: 1629788144,
+  &#39;name&#39;: &#39;SN2019nqr&#39;,
+  &#39;ra&#39;: 23.573539,
+  &#39;dec&#39;: -32.741781,
+  &#39;tns_redshift&#39;: 0.084,
+  &#39;tns_classification&#39;: &#39;SN II&#39;},
  &#39;nonlocalizedevent&#39;: {&#39;id&#39;: 21085,
   &#39;event_id&#39;: &#39;GW190814&#39;,
   &#39;event_type&#39;: &#39;GW&#39;},
  &#39;score&#39;: {&#39;KN&#39;: 0.0},
- &#39;subscores&#39;: {&#39;ps_score&#39;: 0.0,
+ &#39;subscores&#39;: {&#39;ps_score&#39;: 1.0,
   &#39;mpc_score&#39;: 1,
-  &#39;host_distance_score&#39;: 0.09475020185174286,
-  &#39;skymap_score&#39;: 0.8843676860272385,
-  &#39;KN&#39;: {&#39;phot_peak_lum_score&#39;: 0.1, &#39;classification_score&#39;: 1}}}
+  &#39;host_distance_score&#39;: 0.011411263815293473,
+  &#39;skymap_score&#39;: 0.12024677811609297,
+  &#39;KN&#39;: {&#39;predetection_score&#39;: 1.0, &#39;classification_score&#39;: 0}},
+ &#39;kilonova_scorer_subscore&#39;: 0.0}
 </pre></div></div>
 </div>
 <p>Or, the top ten scores:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">scores</span><span class="p">[:</span><span class="mi">10</span><span class="p">]</span>
@@ -493,7 +498,7 @@
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
@@ -508,11 +513,13 @@
   &#39;nonlocalizedevent&#39;: {&#39;id&#39;: 21085,
    &#39;event_id&#39;: &#39;GW190814&#39;,
    &#39;event_type&#39;: &#39;GW&#39;},
-  &#39;score&#39;: {&#39;KN&#39;: 0.5441244282667317},
+  &#39;score&#39;: {&#39;KN&#39;: 0.2638503105339218},
   &#39;subscores&#39;: {&#39;ps_score&#39;: 1.0,
    &#39;mpc_score&#39;: 1,
+   &#39;host_distance_score&#39;: 0.48490804093173595,
    &#39;skymap_score&#39;: 0.5441244282667317,
-   &#39;KN&#39;: {&#39;classification_score&#39;: 1}}},
+   &#39;KN&#39;: {&#39;predetection_score&#39;: 1.0, &#39;classification_score&#39;: 1}},
+  &#39;kilonova_scorer_subscore&#39;: 0.41947280000000015},
  {&#39;id&#39;: 3067,
   &#39;target&#39;: {&#39;id&#39;: 41709202,
    &#39;name&#39;: &#39;AT2019nxe&#39;,
@@ -523,63 +530,17 @@
   &#39;nonlocalizedevent&#39;: {&#39;id&#39;: 21085,
    &#39;event_id&#39;: &#39;GW190814&#39;,
    &#39;event_type&#39;: &#39;GW&#39;},
-  &#39;score&#39;: {&#39;KN&#39;: 0.14279933533672912},
+  &#39;score&#39;: {&#39;KN&#39;: 0.23651007627416723},
   &#39;subscores&#39;: {&#39;ps_score&#39;: 1.0,
    &#39;mpc_score&#39;: 1,
-   &#39;host_distance_score&#39;: 0.2653582789707007,
+   &#39;host_distance_score&#39;: 0.43949719129539827,
    &#39;skymap_score&#39;: 0.538137856073811,
    &#39;KN&#39;: {&#39;phot_peak_lum_score&#39;: 1,
     &#39;phot_peak_time_score&#39;: 1,
     &#39;phot_decay_rate_score&#39;: 1,
-    &#39;classification_score&#39;: 1}}},
- {&#39;id&#39;: 3052,
-  &#39;target&#39;: {&#39;id&#39;: 41700303,
-   &#39;name&#39;: &#39;AT2019zzc&#39;,
-   &#39;ra&#39;: 13.8182507965,
-   &#39;dec&#39;: -25.9960846545,
-   &#39;tns_redshift&#39;: None,
-   &#39;tns_classification&#39;: None},
-  &#39;nonlocalizedevent&#39;: {&#39;id&#39;: 21085,
-   &#39;event_id&#39;: &#39;GW190814&#39;,
-   &#39;event_type&#39;: &#39;GW&#39;},
-  &#39;score&#39;: {&#39;KN&#39;: 0.12629513074023943},
-  &#39;subscores&#39;: {&#39;ps_score&#39;: 1.0,
-   &#39;mpc_score&#39;: 1,
-   &#39;host_distance_score&#39;: 0.2792568503071421,
-   &#39;skymap_score&#39;: 0.4522543694141543,
-   &#39;KN&#39;: {&#39;phot_peak_lum_score&#39;: 1, &#39;classification_score&#39;: 1}}},
- {&#39;id&#39;: 3043,
-  &#39;target&#39;: {&#39;id&#39;: 13585305,
-   &#39;name&#39;: &#39;AT2019zzb&#39;,
-   &#39;ra&#39;: 13.7765859139,
-   &#39;dec&#39;: -26.2138172051,
-   &#39;tns_redshift&#39;: None,
-   &#39;tns_classification&#39;: None},
-  &#39;nonlocalizedevent&#39;: {&#39;id&#39;: 21085,
-   &#39;event_id&#39;: &#39;GW190814&#39;,
-   &#39;event_type&#39;: &#39;GW&#39;},
-  &#39;score&#39;: {&#39;KN&#39;: 0.11537495313513682},
-  &#39;subscores&#39;: {&#39;ps_score&#39;: 1.0,
-   &#39;mpc_score&#39;: 1,
-   &#39;host_distance_score&#39;: 0.2925477484623515,
-   &#39;skymap_score&#39;: 0.3943799046191758,
-   &#39;KN&#39;: {&#39;phot_peak_lum_score&#39;: 1, &#39;classification_score&#39;: 1}}},
- {&#39;id&#39;: 3069,
-  &#39;target&#39;: {&#39;id&#39;: 41696262,
-   &#39;name&#39;: &#39;AT2019aacd&#39;,
-   &#39;ra&#39;: 13.547,
-   &#39;dec&#39;: -24.93824,
-   &#39;tns_redshift&#39;: None,
-   &#39;tns_classification&#39;: None},
-  &#39;nonlocalizedevent&#39;: {&#39;id&#39;: 21085,
-   &#39;event_id&#39;: &#39;GW190814&#39;,
-   &#39;event_type&#39;: &#39;GW&#39;},
-  &#39;score&#39;: {&#39;KN&#39;: 0.09969122011010419},
-  &#39;subscores&#39;: {&#39;ps_score&#39;: 1.0,
-   &#39;mpc_score&#39;: 1,
-   &#39;host_distance_score&#39;: 0.16762180382978265,
-   &#39;skymap_score&#39;: 0.5947389768656772,
-   &#39;KN&#39;: {&#39;classification_score&#39;: 1}}},
+    &#39;predetection_score&#39;: 1.0,
+    &#39;classification_score&#39;: 1}},
+  &#39;kilonova_scorer_subscore&#39;: 0.35947273564092713},
  {&#39;id&#39;: 3029,
   &#39;target&#39;: {&#39;id&#39;: 41697253,
    &#39;name&#39;: &#39;AT2019aabz&#39;,
@@ -590,12 +551,34 @@
   &#39;nonlocalizedevent&#39;: {&#39;id&#39;: 21085,
    &#39;event_id&#39;: &#39;GW190814&#39;,
    &#39;event_type&#39;: &#39;GW&#39;},
-  &#39;score&#39;: {&#39;KN&#39;: 0.0971368034573441},
+  &#39;score&#39;: {&#39;KN&#39;: 0.12864630505401253},
   &#39;subscores&#39;: {&#39;ps_score&#39;: 1.0,
    &#39;mpc_score&#39;: 1,
-   &#39;host_distance_score&#39;: 0.3262543718538564,
+   &#39;host_distance_score&#39;: 0.4320856560319844,
    &#39;skymap_score&#39;: 0.2977333388833665,
-   &#39;KN&#39;: {&#39;phot_peak_lum_score&#39;: 1, &#39;classification_score&#39;: 1}}},
+   &#39;KN&#39;: {&#39;phot_peak_lum_score&#39;: 1,
+    &#39;predetection_score&#39;: 1.0,
+    &#39;classification_score&#39;: 1}},
+  &#39;kilonova_scorer_subscore&#39;: 0.054849999999999996},
+ {&#39;id&#39;: 3043,
+  &#39;target&#39;: {&#39;id&#39;: 13585305,
+   &#39;name&#39;: &#39;AT2019zzb&#39;,
+   &#39;ra&#39;: 13.7765859139,
+   &#39;dec&#39;: -26.2138172051,
+   &#39;tns_redshift&#39;: None,
+   &#39;tns_classification&#39;: None},
+  &#39;nonlocalizedevent&#39;: {&#39;id&#39;: 21085,
+   &#39;event_id&#39;: &#39;GW190814&#39;,
+   &#39;event_type&#39;: &#39;GW&#39;},
+  &#39;score&#39;: {&#39;KN&#39;: 0.11537495312743588},
+  &#39;subscores&#39;: {&#39;ps_score&#39;: 1.0,
+   &#39;mpc_score&#39;: 1,
+   &#39;host_distance_score&#39;: 0.2925477484428248,
+   &#39;skymap_score&#39;: 0.3943799046191758,
+   &#39;KN&#39;: {&#39;phot_peak_lum_score&#39;: 1,
+    &#39;predetection_score&#39;: 1.0,
+    &#39;classification_score&#39;: 1}},
+  &#39;kilonova_scorer_subscore&#39;: 0.0035663999999999995},
  {&#39;id&#39;: 2993,
   &#39;target&#39;: {&#39;id&#39;: 41709276,
    &#39;name&#39;: &#39;AT2019nul&#39;,
@@ -606,15 +589,17 @@
   &#39;nonlocalizedevent&#39;: {&#39;id&#39;: 21085,
    &#39;event_id&#39;: &#39;GW190814&#39;,
    &#39;event_type&#39;: &#39;GW&#39;},
-  &#39;score&#39;: {&#39;KN&#39;: 0.08989670515953842},
+  &#39;score&#39;: {&#39;KN&#39;: 0.0898967050909569},
   &#39;subscores&#39;: {&#39;ps_score&#39;: 1.0,
    &#39;mpc_score&#39;: 1,
-   &#39;host_distance_score&#39;: 0.5391285404944824,
+   &#39;host_distance_score&#39;: 0.5391285400831853,
    &#39;skymap_score&#39;: 0.16674447447557905,
    &#39;KN&#39;: {&#39;phot_peak_lum_score&#39;: 1,
     &#39;phot_peak_time_score&#39;: 1,
     &#39;phot_decay_rate_score&#39;: 1,
-    &#39;classification_score&#39;: 1}}},
+    &#39;predetection_score&#39;: 1.0,
+    &#39;classification_score&#39;: 1}},
+  &#39;kilonova_scorer_subscore&#39;: 0.13712634803994966},
  {&#39;id&#39;: 3845,
   &#39;target&#39;: {&#39;id&#39;: 1368128219,
    &#39;name&#39;: &#39;RAPTORS-blu&#39;,
@@ -625,15 +610,17 @@
   &#39;nonlocalizedevent&#39;: {&#39;id&#39;: 21085,
    &#39;event_id&#39;: &#39;GW190814&#39;,
    &#39;event_type&#39;: &#39;GW&#39;},
-  &#39;score&#39;: {&#39;KN&#39;: 0.0780326475350289},
+  &#39;score&#39;: {&#39;KN&#39;: 0.0844613845366773},
   &#39;subscores&#39;: {&#39;ps_score&#39;: 1.0,
    &#39;mpc_score&#39;: 1,
-   &#39;host_distance_score&#39;: 0.9232777405265521,
+   &#39;host_distance_score&#39;: 0.999342182280331,
    &#39;skymap_score&#39;: 0.8451698130459239,
    &#39;KN&#39;: {&#39;phot_peak_lum_score&#39;: 1,
     &#39;phot_peak_time_score&#39;: 1,
     &#39;phot_decay_rate_score&#39;: 0.1,
-    &#39;classification_score&#39;: 1}}},
+    &#39;predetection_score&#39;: 1.0,
+    &#39;classification_score&#39;: 1}},
+  &#39;kilonova_scorer_subscore&#39;: 0.6304558280288705},
  {&#39;id&#39;: 3846,
   &#39;target&#39;: {&#39;id&#39;: 1368128220,
    &#39;name&#39;: &#39;RAPTORS-red&#39;,
@@ -644,14 +631,55 @@
   &#39;nonlocalizedevent&#39;: {&#39;id&#39;: 21085,
    &#39;event_id&#39;: &#39;GW190814&#39;,
    &#39;event_type&#39;: &#39;GW&#39;},
-  &#39;score&#39;: {&#39;KN&#39;: 0.0780326475350289},
+  &#39;score&#39;: {&#39;KN&#39;: 0.0844613845366773},
   &#39;subscores&#39;: {&#39;ps_score&#39;: 1.0,
    &#39;mpc_score&#39;: 1,
-   &#39;host_distance_score&#39;: 0.9232777405265521,
+   &#39;host_distance_score&#39;: 0.999342182280331,
    &#39;skymap_score&#39;: 0.8451698130459239,
    &#39;KN&#39;: {&#39;phot_peak_lum_score&#39;: 1,
     &#39;phot_decay_rate_score&#39;: 0.1,
-    &#39;classification_score&#39;: 1}}},
+    &#39;predetection_score&#39;: 1.0,
+    &#39;classification_score&#39;: 1}},
+  &#39;kilonova_scorer_subscore&#39;: None},
+ {&#39;id&#39;: 3076,
+  &#39;target&#39;: {&#39;id&#39;: 41709384,
+   &#39;name&#39;: &#39;AT2019nqh&#39;,
+   &#39;ra&#39;: 11.805084835685,
+   &#39;dec&#39;: -24.410643511909,
+   &#39;tns_redshift&#39;: None,
+   &#39;tns_classification&#39;: None},
+  &#39;nonlocalizedevent&#39;: {&#39;id&#39;: 21085,
+   &#39;event_id&#39;: &#39;GW190814&#39;,
+   &#39;event_type&#39;: &#39;GW&#39;},
+  &#39;score&#39;: {&#39;KN&#39;: 0.06600736153182381},
+  &#39;subscores&#39;: {&#39;ps_score&#39;: 1.0,
+   &#39;mpc_score&#39;: 1,
+   &#39;host_distance_score&#39;: 0.9921604031974874,
+   &#39;skymap_score&#39;: 0.6652892145171125,
+   &#39;KN&#39;: {&#39;phot_peak_lum_score&#39;: 0.1,
+    &#39;predetection_score&#39;: 1.0,
+    &#39;classification_score&#39;: 1}},
+  &#39;kilonova_scorer_subscore&#39;: 0.08969800000000001},
+ {&#39;id&#39;: 3073,
+  &#39;target&#39;: {&#39;id&#39;: 41709355,
+   &#39;name&#39;: &#39;AT2019nri&#39;,
+   &#39;ra&#39;: 11.673902672308,
+   &#39;dec&#39;: -24.435788005759,
+   &#39;tns_redshift&#39;: None,
+   &#39;tns_classification&#39;: None},
+  &#39;nonlocalizedevent&#39;: {&#39;id&#39;: 21085,
+   &#39;event_id&#39;: &#39;GW190814&#39;,
+   &#39;event_type&#39;: &#39;GW&#39;},
+  &#39;score&#39;: {&#39;KN&#39;: 0.061590113535756955},
+  &#39;subscores&#39;: {&#39;ps_score&#39;: 1.0,
+   &#39;mpc_score&#39;: 1,
+   &#39;skymap_score&#39;: 0.6159011353575695,
+   &#39;KN&#39;: {&#39;phot_peak_lum_score&#39;: 0.1,
+    &#39;phot_peak_time_score&#39;: 1,
+    &#39;phot_decay_rate_score&#39;: 1,
+    &#39;predetection_score&#39;: 1.0,
+    &#39;classification_score&#39;: 1}},
+  &#39;kilonova_scorer_subscore&#39;: 0.0},
  {&#39;id&#39;: 3853,
   &#39;target&#39;: {&#39;id&#39;: 1368500633,
    &#39;name&#39;: &#39;mock&#39;,
@@ -662,17 +690,18 @@
   &#39;nonlocalizedevent&#39;: {&#39;id&#39;: 21085,
    &#39;event_id&#39;: &#39;GW190814&#39;,
    &#39;event_type&#39;: &#39;GW&#39;},
-  &#39;score&#39;: {&#39;KN&#39;: 0.059039345028069984},
+  &#39;score&#39;: {&#39;KN&#39;: 0.057330385802911346},
   &#39;subscores&#39;: {&#39;ps_score&#39;: 1.0,
    &#39;mpc_score&#39;: 1,
-   &#39;host_distance_score&#39;: 0.09229839838860612,
+   &#39;host_distance_score&#39;: 0.0896267190310763,
    &#39;skymap_score&#39;: 0.6396573078060925,
-   &#39;KN&#39;: {&#39;classification_score&#39;: 1}}}]
+   &#39;KN&#39;: {&#39;predetection_score&#39;: 1.0, &#39;classification_score&#39;: 1}},
+  &#39;kilonova_scorer_subscore&#39;: None}]
 </pre></div></div>
 </div>
 <p>If we instead only want the score of a specific transient we can use some query parameters in the URL.</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
@@ -686,6 +715,46 @@
 </div>
 </div>
 <div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[{&#39;id&#39;: 3064,
+  &#39;target&#39;: {&#39;id&#39;: 41708423,
+   &#39;name&#39;: &#39;AT2019pck&#39;,
+   &#39;ra&#39;: 11.851431586385,
+   &#39;dec&#39;: -25.226056630082,
+   &#39;tns_redshift&#39;: None,
+   &#39;tns_classification&#39;: None},
+  &#39;nonlocalizedevent&#39;: {&#39;id&#39;: 21085,
+   &#39;event_id&#39;: &#39;GW190814&#39;,
+   &#39;event_type&#39;: &#39;GW&#39;},
+  &#39;score&#39;: {&#39;KN&#39;: 0.2638503105339218},
+  &#39;subscores&#39;: {&#39;ps_score&#39;: 1.0,
+   &#39;mpc_score&#39;: 1,
+   &#39;host_distance_score&#39;: 0.48490804093173595,
+   &#39;skymap_score&#39;: 0.5441244282667317,
+   &#39;KN&#39;: {&#39;predetection_score&#39;: 1.0, &#39;classification_score&#39;: 1}},
+  &#39;kilonova_scorer_subscore&#39;: 0.41947280000000015}]
+</pre></div></div>
+</div>
+<p>Or, say we are interested in a few different targets</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">trove_url</span><span class="si">}</span><span class="s2">/score/</span><span class="si">{</span><span class="n">nle_name</span><span class="si">}</span><span class="s2">?candidate_names=AT2019pck,AT2019odc&quot;</span><span class="p">,</span>
+    <span class="n">headers</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;accept&quot;</span><span class="p">:</span> <span class="s2">&quot;*/*&quot;</span><span class="p">,</span> <span class="s2">&quot;Authorization&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;Bearer </span><span class="si">{</span><span class="n">token</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">}</span>
+<span class="p">)</span>
+
+<span class="n">scores</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+<span class="n">scores</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
 </pre></div>
 </div>
@@ -701,49 +770,13 @@
   &#39;nonlocalizedevent&#39;: {&#39;id&#39;: 21085,
    &#39;event_id&#39;: &#39;GW190814&#39;,
    &#39;event_type&#39;: &#39;GW&#39;},
-  &#39;score&#39;: {&#39;KN&#39;: 0.5441244282667317},
+  &#39;score&#39;: {&#39;KN&#39;: 0.2638503105339218},
   &#39;subscores&#39;: {&#39;ps_score&#39;: 1.0,
    &#39;mpc_score&#39;: 1,
+   &#39;host_distance_score&#39;: 0.48490804093173595,
    &#39;skymap_score&#39;: 0.5441244282667317,
-   &#39;KN&#39;: {&#39;classification_score&#39;: 1}}}]
-</pre></div></div>
-</div>
-<p>Or, say we are interested in a few different targets</p>
-<div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">trove_url</span><span class="si">}</span><span class="s2">/score/</span><span class="si">{</span><span class="n">nle_name</span><span class="si">}</span><span class="s2">?candidate_names=AT2019pck,AT2019odc&quot;</span><span class="p">,</span>
-    <span class="n">headers</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;accept&quot;</span><span class="p">:</span> <span class="s2">&quot;*/*&quot;</span><span class="p">,</span> <span class="s2">&quot;Authorization&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;Bearer </span><span class="si">{</span><span class="n">token</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">}</span>
-<span class="p">)</span>
-
-<span class="n">scores</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
-<span class="n">scores</span>
-</pre></div>
-</div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
-</pre></div>
-</div>
-<div class="output_area docutils container">
-<div class="highlight"><pre>
-[{&#39;id&#39;: 3064,
-  &#39;target&#39;: {&#39;id&#39;: 41708423,
-   &#39;name&#39;: &#39;AT2019pck&#39;,
-   &#39;ra&#39;: 11.851431586385,
-   &#39;dec&#39;: -25.226056630082,
-   &#39;tns_redshift&#39;: None,
-   &#39;tns_classification&#39;: None},
-  &#39;nonlocalizedevent&#39;: {&#39;id&#39;: 21085,
-   &#39;event_id&#39;: &#39;GW190814&#39;,
-   &#39;event_type&#39;: &#39;GW&#39;},
-  &#39;score&#39;: {&#39;KN&#39;: 0.5441244282667317},
-  &#39;subscores&#39;: {&#39;ps_score&#39;: 1.0,
-   &#39;mpc_score&#39;: 1,
-   &#39;skymap_score&#39;: 0.5441244282667317,
-   &#39;KN&#39;: {&#39;classification_score&#39;: 1}}},
+   &#39;KN&#39;: {&#39;predetection_score&#39;: 1.0, &#39;classification_score&#39;: 1}},
+  &#39;kilonova_scorer_subscore&#39;: 0.41947280000000015},
  {&#39;id&#39;: 3036,
   &#39;target&#39;: {&#39;id&#39;: 41709056,
    &#39;name&#39;: &#39;AT2019odc&#39;,
@@ -754,15 +787,17 @@
   &#39;nonlocalizedevent&#39;: {&#39;id&#39;: 21085,
    &#39;event_id&#39;: &#39;GW190814&#39;,
    &#39;event_type&#39;: &#39;GW&#39;},
-  &#39;score&#39;: {&#39;KN&#39;: 0.025883295138173296},
+  &#39;score&#39;: {&#39;KN&#39;: 0.03228429608904112},
   &#39;subscores&#39;: {&#39;ps_score&#39;: 1.0,
    &#39;mpc_score&#39;: 1,
-   &#39;host_distance_score&#39;: 0.7577964658267777,
+   &#39;host_distance_score&#39;: 0.9452013488769121,
    &#39;skymap_score&#39;: 0.3415599874820461,
    &#39;KN&#39;: {&#39;phot_peak_lum_score&#39;: 1,
     &#39;phot_peak_time_score&#39;: 1,
     &#39;phot_decay_rate_score&#39;: 0.1,
-    &#39;classification_score&#39;: 1}}}]
+    &#39;predetection_score&#39;: 1.0,
+    &#39;classification_score&#39;: 1}},
+  &#39;kilonova_scorer_subscore&#39;: 0.21786052460220628}]
 </pre></div></div>
 </div>
 </section>
@@ -770,7 +805,7 @@
 <h2>Getting Scores with a Cone Search<a class="headerlink" href="#Getting-Scores-with-a-Cone-Search" title="Link to this heading">#</a></h2>
 <p>Say you are trying to plan an observing follow-up campaign and you want to prioritize the top 10 targets that are visible to your telescope. To do this, you can get a ranked list of candidates with a cone search:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ra_ctr</span> <span class="o">=</span> <span class="mf">13.163209</span>
@@ -788,7 +823,7 @@
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
@@ -890,14 +925,6 @@ Created new target with photometry test_api_261125_174559
 200
 </pre></div></div>
 </div>
-<div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>
-</pre></div>
-</div>
-</div>
 </section>
 </section>
 
@@ -922,11 +949,11 @@ Created new target with photometry test_api_261125_174559
       </div>
     </a>
     <a class="right-next"
-       href="../dev.html"
+       href="target_endpoints.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Developer Documentation</p>
+        <p class="prev-next-title">Target Endpoints</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

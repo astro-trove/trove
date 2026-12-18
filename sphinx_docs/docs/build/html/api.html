@@ -160,6 +160,7 @@
 <li class="toctree-l1"><a class="reference internal" href="updatingredshifts.html">Submitting Galaxy Spec-z’s</a></li>
 <li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">API Docs</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="nbs/basic_usage.html">Example Notebook</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nbs/target_endpoints.html">Target Endpoints Notebook</a></li>
 <li class="toctree-l2"><a class="reference external" href="https://trove.as.arizona.edu/api/docs" rel="noreferrer" target="_blank">API Reference</a></li>
 </ul>
 </details></li>
@@ -377,6 +378,10 @@
 <li><p>Get the scores for all candidates from a nonlocalized event name (e.g., S251112cm)</p></li>
 <li><p>Get the scores for all candidates in a cone search from a nonlocalized event name. This can be useful for, e.g., prioritizing candidates for followup with a telescope.</p></li>
 <li><p>Uploading new targets and/or new photometry.</p></li>
+<li><p>Getting information about a specific target: its candidate host galaxies, associated AGN, photometry,
+light curve metrics, point source score, and minor planet match.</p></li>
+<li><p>Getting and posting comments on a target.</p></li>
+<li><p>Cone searches and Pcc host galaxy searches of TROVE’s galaxy, AGN, and star catalogs.</p></li>
 </ol>
 <section id="api-quickstart">
 <h2>API Quickstart<a class="headerlink" href="#api-quickstart" title="Link to this heading">#</a></h2>
@@ -392,7 +397,8 @@ page: <a class="reference external" href="https://trove.as.arizona.edu/api/docs"
 <a class="reference external" href="https://trove.as.arizona.edu/users/profile/" rel="noreferrer" target="_blank">https://trove.as.arizona.edu/users/profile/</a>. If your token is ever exposed, you can
 click the “edit” button in the top right corner, then scroll down and click
 “Regenerate API Token” on that page; the old token stops working immediately and it will display a new token.
-If you are doing this in python, see the <a class="reference external" href="nbs/basic_usage.html" rel="noreferrer" target="_blank">Example Jupyter Notebooks</a>.</p>
+If you are doing this in python, see the example Jupyter notebooks for <a class="reference external" href="nbs/basic_usage.html" rel="noreferrer" target="_blank">basic usage</a>
+and the <a class="reference external" href="nbs/target_endpoints.html" rel="noreferrer" target="_blank">target endpoints</a>.</p>
 <div class="toctree-wrapper compound">
 </div>
 </section>
