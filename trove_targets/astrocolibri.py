@@ -227,7 +227,8 @@ def match_or_create_target(cand):
         return None, False
 
     target = Target(
-        name=tns_name or cand["name"],
+        # the Astro-COLIBRI name is still added as an alias
+        name=tns_name or coordinate_name(ra, dec),
         type="SIDEREAL",
         ra=ra,
         dec=dec,
@@ -236,6 +237,23 @@ def match_or_create_target(cand):
     with target_hook_options(skip_vetting=True):
         target.save()
     return target, True
+
+
+def coordinate_name(ra, dec):
+    """A J2000 coordinate name, e.g., J03555673-3434400 for 03:55:56.73 -34:34:40.0
+
+    RA is in hhmmss.ss and Dec in ddmmss.s without the decimal points, truncated
+    rather than rounded, following the IAU convention for coordinate names.
+    """
+    # the small offset keeps floating point error from truncating, e.g., 56.73 to 56.72
+    ra_hundredths = math.floor((ra % 360) / 15 * 360000 + 1e-6)
+    hours, rest = divmod(ra_hundredths, 360000)
+    minutes, hundredths = divmod(rest, 6000)
+    sign = "-" if dec < 0 else "+"
+    dec_tenths = math.floor(abs(dec) * 36000 + 1e-6)
+    degrees, rest = divmod(dec_tenths, 36000)
+    arcmin, tenths = divmod(rest, 600)
+    return f"J{hours:02d}{minutes:02d}{hundredths:04d}{sign}{degrees:02d}{arcmin:02d}{tenths:03d}"
 
 
 def candidate_tns_name(cand):

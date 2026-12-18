@@ -123,6 +123,19 @@ class TestNames:
         TargetName.objects.create.assert_called_once_with(name="GOTO25abc", target=target)
 
 
+class TestCoordinateName:
+
+    @pytest.mark.parametrize("ra, dec, name", [
+        (58.986375, -34.577777777777776, "J03555673-3434400"),  # 03:55:56.73 -34:34:40.0
+        (247.96, -69.528969, "J16315040-6931442"),
+        (0.0, 0.0, "J00000000+0000000"),
+        (359.9999999, 89.99999999, "J23595999+8959599"),  # truncated, not rounded up to 24h / 90 deg
+        (10.0, -0.01, "J00400000-0000360"),
+    ])
+    def test_coordinate_name(self, ac, ra, dec, name):
+        assert ac.coordinate_name(ra, dec) == name
+
+
 class TestMatching:
 
     def test_coordinate_match_wins(self, ac, cand):
@@ -148,6 +161,14 @@ class TestMatching:
         assert created
         Target.assert_called_once_with(name="AT2025ber", type="SIDEREAL", ra=247.96, dec=-69.528969, epoch=2000.0)
         target.save.assert_called_once()
+
+    def test_creates_new_target_with_coordinate_name(self, ac, cand):
+        cand.update(name="source 1, GCN 39258", name_generated=True)
+        with patch.object(ac, "cone_search_filter") as cone, patch.object(ac, "Target") as Target:
+            cone.return_value.order_by.return_value.first.return_value = None
+            _, created = ac.match_or_create_target(cand)
+        assert created
+        assert Target.call_args.kwargs["name"] == "J16315040-6931442"
 
     def test_no_position_and_no_name_match(self, ac, cand):
         cand["ra"] = cand["dec"] = None
