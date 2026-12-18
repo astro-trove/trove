@@ -320,3 +320,21 @@ class TestScoringSmokeTestCommand:
 
     def test_one_target_and_model(self):
         assert self._run("5", "--model", "AGN-flare") == [(5, "S250208ad", "AGN-flare")]
+
+
+class TestIngestTnsDistances:
+    """ingest_tns updates redshifts in raw SQL, so it recomputes distances itself."""
+
+    def test_update_distances_from_redshift(self):
+        from django.conf import settings
+        from trove_targets.management.commands import ingest_tns
+
+        t1, t2 = MagicMock(redshift=0.01), MagicMock(redshift=0.1)
+        with patch.object(ingest_tns, "Target") as Target:
+            Target.objects.filter.return_value = [t1, t2]
+            assert ingest_tns.update_distances_from_redshift([1, 2]) == 2
+
+        Target.objects.filter.assert_called_once_with(basetarget_ptr_id__in=[1, 2], redshift__gt=0)
+        Target.objects.bulk_update.assert_called_once_with([t1, t2], ["distance"])
+        assert t1.distance == settings.COSMO.luminosity_distance(0.01).value
+        assert t2.distance == settings.COSMO.luminosity_distance(0.1).value
