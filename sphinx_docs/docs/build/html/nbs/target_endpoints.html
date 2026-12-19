@@ -390,7 +390,7 @@
 <section id="Imports-&amp;-Useful-Variables">
 <h2>Imports &amp; Useful Variables<a class="headerlink" href="#Imports-&-Useful-Variables" title="Link to this heading">#</a></h2>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
@@ -409,7 +409,7 @@
 </div>
 <p>Every request below has the same form, so here’s a small helper that makes the request, raises an error if it failed (e.g. a 404 for a misspelled target name), and returns the JSON response.</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="n">endpoint</span><span class="p">,</span> <span class="o">**</span><span class="n">params</span><span class="p">):</span>
@@ -424,7 +424,7 @@
 <h2>Candidate Host Galaxies<a class="headerlink" href="#Candidate-Host-Galaxies" title="Link to this heading">#</a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">hosts</span></code> endpoint returns the candidate host galaxies of a target, sorted by their probability of chance coincidence (Pcc). By default, these are the host galaxies TROVE saved when it vetted the target, which are the ones shown on the target’s page.</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">hosts</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;target/</span><span class="si">{</span><span class="n">target_name</span><span class="si">}</span><span class="s2">/hosts&quot;</span><span class="p">))</span>
@@ -433,7 +433,7 @@
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
 </pre></div>
 </div>
 <div class="output_area rendered_html docutils container">
@@ -582,7 +582,7 @@
 <p>The columns are the same as the <a class="reference external" href="https://trove.as.arizona.edu/api/docs" rel="noreferrer" target="_blank">catalog endpoints</a>. <code class="docutils literal notranslate"><span class="pre">offset</span></code> is the angular separation from the target in arcseconds, <code class="docutils literal notranslate"><span class="pre">lumdist</span></code> is the luminosity distance in Mpc, and <code class="docutils literal notranslate"><span class="pre">catalog</span></code> is the galaxy catalog each host came from. Missing values are <code class="docutils literal notranslate"><span class="pre">null</span></code> (<code class="docutils literal notranslate"><span class="pre">None</span></code> in python).</p>
 <p>TROVE’s galaxy catalogs are occasionally updated. If you think the saved host galaxies are out of date, add <code class="docutils literal notranslate"><span class="pre">saved=false</span></code> to rerun the host galaxy search. This doesn’t change what’s saved in TROVE.</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">hosts_now</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;target/</span><span class="si">{</span><span class="n">target_name</span><span class="si">}</span><span class="s2">/hosts&quot;</span><span class="p">,</span> <span class="n">saved</span><span class="o">=</span><span class="s2">&quot;false&quot;</span><span class="p">))</span>
@@ -591,7 +591,7 @@
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
 </pre></div>
 </div>
 <div class="output_area rendered_html docutils container">
@@ -690,9 +690,9 @@
 </section>
 <section id="Associated-AGN">
 <h2>Associated AGN<a class="headerlink" href="#Associated-AGN" title="Link to this heading">#</a></h2>
-<p>Similarly, the <code class="docutils literal notranslate"><span class="pre">agn</span></code> endpoint returns any AGN within 2” of the target, nearest first. It also accepts <code class="docutils literal notranslate"><span class="pre">saved=false</span></code>. An empty list means the target has no associated AGN (or hasn’t been vetted yet). For candidate AT2025adid, which has an associated AGN:</p>
+<p>Similarly, the <code class="docutils literal notranslate"><span class="pre">agn</span></code> endpoint returns any AGN within 2” of the target, nearest first. It also accepts <code class="docutils literal notranslate"><span class="pre">saved=false</span></code>. An empty list means the target has no associated AGN (or hasn’t been vetted yet). For candidate AT2025adid, which has an associated AGN present in multiple catalogues:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;target/at2025adid/agn&quot;</span><span class="p">)</span>
@@ -700,7 +700,7 @@
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
@@ -751,9 +751,9 @@
 <h2>Point Source Score &amp; Minor Planet Matches<a class="headerlink" href="#Point-Source-Score-&-Minor-Planet-Matches" title="Link to this heading">#</a></h2>
 <p>TROVE also checks whether a target is consistent with a known star or a known asteroid, independent of any gravitational wave or other poorly localized event.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">ps_score</span></code> endpoint returns the point source score: 0 if the target is within 2” of a known star or variable star, and 1 if it isn’t. If it’s 0, <code class="docutils literal notranslate"><span class="pre">matches</span></code> lists the stars it matches.</p>
-<p>For candidate AT2025adke, which has a matches in the Gaia DR3 variable star catalog:</p>
+<p>For candidate AT2025adke, which has a match in the Gaia DR3 variable star catalog:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;target/at2025adke/ps_score&quot;</span><span class="p">)</span>
@@ -761,7 +761,7 @@
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
@@ -775,7 +775,7 @@
 <p>The <code class="docutils literal notranslate"><span class="pre">mpc_match</span></code> endpoint returns the matching minor planet from the Minor Planet Center, if there is one. <code class="docutils literal notranslate"><span class="pre">name</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code> if there’s no match, and the whole response is <code class="docutils literal notranslate"><span class="pre">None</span></code> if TROVE hasn’t checked the target yet.</p>
 <p>For candidate AT2025alpq, which has an asteroid match:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;target/at2025alpq/mpc_match&quot;</span><span class="p">)</span>
@@ -783,7 +783,7 @@
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
@@ -798,7 +798,7 @@
 <h2>Photometry<a class="headerlink" href="#Photometry" title="Link to this heading">#</a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">photometry</span></code> endpoint returns all of the photometry TROVE has for a target, exactly as it is stored, with no cleaning or filtering of bad data. Each point has <code class="docutils literal notranslate"><span class="pre">jd</span></code>, <code class="docutils literal notranslate"><span class="pre">telescope</span></code>, <code class="docutils literal notranslate"><span class="pre">filter</span></code>, <code class="docutils literal notranslate"><span class="pre">magnitude</span></code>, <code class="docutils literal notranslate"><span class="pre">error</span></code>, and <code class="docutils literal notranslate"><span class="pre">limit</span></code>. Detections have a <code class="docutils literal notranslate"><span class="pre">magnitude</span></code>; non-detections have a <code class="docutils literal notranslate"><span class="pre">limit</span></code> (the upper limit magnitude) instead.</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">phot</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;target/</span><span class="si">{</span><span class="n">target_name</span><span class="si">}</span><span class="s2">/photometry&quot;</span><span class="p">))</span>
@@ -808,7 +808,7 @@
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
 </pre></div>
 </div>
 <div class="output_area rendered_html docutils container">
@@ -901,27 +901,7 @@
       <td>...</td>
     </tr>
     <tr>
-      <th>1587</th>
-      <td>2.461274e+06</td>
-      <td>ATLAS FP</td>
-      <td>o</td>
-      <td>NaN</td>
-      <td>NaN</td>
-      <td>18.094396</td>
-      <td>61273.762477</td>
-    </tr>
-    <tr>
-      <th>1588</th>
-      <td>2.461277e+06</td>
-      <td>ATLAS</td>
-      <td>o</td>
-      <td>NaN</td>
-      <td>NaN</td>
-      <td>19.712084</td>
-      <td>61276.728856</td>
-    </tr>
-    <tr>
-      <th>1589</th>
+      <th>2353</th>
       <td>2.461277e+06</td>
       <td>ATLAS FP</td>
       <td>o</td>
@@ -931,7 +911,17 @@
       <td>61276.728856</td>
     </tr>
     <tr>
-      <th>1590</th>
+      <th>2354</th>
+      <td>2.461277e+06</td>
+      <td>ATLAS</td>
+      <td>o</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>19.712084</td>
+      <td>61276.728856</td>
+    </tr>
+    <tr>
+      <th>2355</th>
       <td>2.461283e+06</td>
       <td>ATLAS</td>
       <td>o</td>
@@ -941,7 +931,7 @@
       <td>61282.755410</td>
     </tr>
     <tr>
-      <th>1591</th>
+      <th>2356</th>
       <td>2.461283e+06</td>
       <td>ATLAS FP</td>
       <td>o</td>
@@ -950,9 +940,19 @@
       <td>NaN</td>
       <td>61282.755410</td>
     </tr>
+    <tr>
+      <th>2357</th>
+      <td>2.461283e+06</td>
+      <td>ATLAS FP</td>
+      <td>o</td>
+      <td>19.491430</td>
+      <td>0.295588</td>
+      <td>NaN</td>
+      <td>61282.755410</td>
+    </tr>
   </tbody>
 </table>
-<p>1592 rows × 7 columns</p>
+<p>2358 rows × 7 columns</p>
 </div></div>
 </div>
 <p>You can also select only some of the photometry, with any combination of</p>
@@ -963,7 +963,7 @@
 </ul>
 <p>For example, to plot the r- and i-band light curve in the first two weeks after GW170817 (MJD 57982.53):</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">t_gw</span> <span class="o">=</span> <span class="mf">57982.53</span>
@@ -989,12 +989,12 @@
 </div>
 </div>
 <div class="nboutput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-&lt;matplotlib.legend.Legend at 0x7db75a1c7650&gt;
+&lt;matplotlib.legend.Legend at 0x7251452805d0&gt;
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
@@ -1017,7 +1017,7 @@
 </ul>
 <p><code class="docutils literal notranslate"><span class="pre">peak_time</span></code> and <code class="docutils literal notranslate"><span class="pre">decay_rate</span></code> are <code class="docutils literal notranslate"><span class="pre">None</span></code> if the light curve can’t be fit, and the whole response is <code class="docutils literal notranslate"><span class="pre">None</span></code> if the target has no detections.</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;target/</span><span class="si">{</span><span class="n">target_name</span><span class="si">}</span><span class="s2">/lc_metrics&quot;</span><span class="p">)</span>
@@ -1025,23 +1025,23 @@
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-{&#39;t0&#39;: 57982.980699999986,
+{&#39;t0&#39;: 57974.61900949999,
  &#39;t0_is_fallback&#39;: False,
  &#39;lum&#39;: 5.72634912391987e+41,
- &#39;peak_time&#39;: 0.12361599752240832,
- &#39;decay_rate&#39;: 0.03471874697688885}
+ &#39;peak_time&#39;: 8.360990499983018,
+ &#39;decay_rate&#39;: -0.0281280705164419}
 </pre></div></div>
 </div>
 </section>
 <section id="Uploading-Photometry">
 <h2>Uploading Photometry<a class="headerlink" href="#Uploading-Photometry" title="Link to this heading">#</a></h2>
 <p>To upload photometry, use the <code class="docutils literal notranslate"><span class="pre">upload</span></code> endpoint, which is also covered in the <a class="reference internal" href="basic_usage.html"><span class="doc">Basic Usage</span></a> notebook. If there’s already a target within 2” of the RA and Dec you give, the photometry is added to that target (and the name is added as an alias if it’s new); otherwise, a new target is created.</p>
-<p>Each photometry point needs a <code class="docutils literal notranslate"><span class="pre">jd</span></code>, <code class="docutils literal notranslate"><span class="pre">telescope</span></code>, and <code class="docutils literal notranslate"><span class="pre">filter</span></code>, plus either a <code class="docutils literal notranslate"><span class="pre">magnitude</span></code> (and optionally an <code class="docutils literal notranslate"><span class="pre">error</span></code>) for a detection, or a <code class="docutils literal notranslate"><span class="pre">limit</span></code> for a non-detection. This is the same format the <code class="docutils literal notranslate"><span class="pre">photometry</span></code> endpoint returns, so you can download photometry from TROVE and upload it again unchanged.</p>
+<p>Each photometry point needs a Julian Date (<code class="docutils literal notranslate"><span class="pre">jd</span></code>), <code class="docutils literal notranslate"><span class="pre">telescope</span></code>, and <code class="docutils literal notranslate"><span class="pre">filter</span></code>, plus either a <code class="docutils literal notranslate"><span class="pre">magnitude</span></code> (and optionally an <code class="docutils literal notranslate"><span class="pre">error</span></code>) for a detection, or a <code class="docutils literal notranslate"><span class="pre">limit</span></code> for a non-detection. This is the same format the <code class="docutils literal notranslate"><span class="pre">photometry</span></code> endpoint returns, so you can download photometry from TROVE and upload it again unchanged.</p>
 <p>Please <strong>do not</strong> change the RA, Dec in the example below! It creates a test target, which we use for the rest of this notebook.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
@@ -1076,7 +1076,7 @@
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-{&#39;status&#39;: &#39;success&#39;, &#39;id&#39;: [1970583606]}
+{&#39;status&#39;: &#39;success&#39;, &#39;id&#39;: [1970583897]}
 </pre></div></div>
 </div>
 <p>The response has the TROVE IDs of the uploaded targets. Then we can check that the photometry was uploaded:</p>
@@ -1172,7 +1172,7 @@
 []
 </pre></div></div>
 </div>
-<p>To add a comment, send a POST request to the same endpoint with the text of the comment (max 3000 characters). It’s posted under your TROVE username and returns the new comment. Here we comment on the test target, so we don’t add test comments to a real target:</p>
+<p>No comments yet, so let’s add one. To add a comment, send a POST request to the same endpoint with the text of the comment (max 3000 characters). It’s posted under your TROVE username and returns the new comment. Here we comment on the test target, so we don’t add test comments to a real target:</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
 </pre></div>
@@ -1193,10 +1193,10 @@
 <div class="output_area docutils container">
 <div class="highlight"><pre>
 (201,
- {&#39;id&#39;: 72,
+ {&#39;id&#39;: 73,
   &#39;user&#39;: &#39;nvieira&#39;,
   &#39;comment&#39;: &#39;Test comment from the TROVE API example notebook&#39;,
-  &#39;submit_date&#39;: &#39;2026-12-18T22:50:32.639Z&#39;})
+  &#39;submit_date&#39;: &#39;2026-12-19T15:40:26.466Z&#39;})
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
@@ -1213,19 +1213,11 @@
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-[{&#39;id&#39;: 72,
+[{&#39;id&#39;: 73,
   &#39;user&#39;: &#39;nvieira&#39;,
   &#39;comment&#39;: &#39;Test comment from the TROVE API example notebook&#39;,
-  &#39;submit_date&#39;: &#39;2026-12-18T22:50:32.639Z&#39;}]
+  &#39;submit_date&#39;: &#39;2026-12-19T15:40:26.466Z&#39;}]
 </pre></div></div>
-</div>
-<div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>
-</pre></div>
-</div>
 </div>
 </section>
 </section>
