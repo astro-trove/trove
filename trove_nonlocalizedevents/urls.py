@@ -6,6 +6,7 @@ from .views import (
     ToggleAgnCacheView,
     TogglePhotMethodCacheView,
     RefreshCandidateList,
+    QueryAstroColibriView,
     SkymapPartialView,
     VetMultiProgressPartialView,
     vet_all_cooldown_notice,
@@ -50,6 +51,11 @@ urlpatterns = [
         "trove_nonlocalizedevents/refresh-candidate-list",
         RefreshCandidateList.as_view(),
         name="refresh-candidate-list"
+    ),
+    path(
+        "trove_nonlocalizedevents/query-astrocolibri/",
+        QueryAstroColibriView.as_view(),
+        name="query-astrocolibri"
     ),
     path(
         "trove_nonlocalizedevents/skymap/",

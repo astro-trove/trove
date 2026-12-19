@@ -1,5 +1,6 @@
 ALLOWED_HOST = ''       # hostname or IP address of the web server (leave blank for development)
 ATLAS_API_KEY = ''      # API key for the ATLAS forced photometry server
+ASTROCOLIBRI_UID = ''   # Astro-COLIBRI user ID (account settings in the app), or set the ASTROCOLIBRI_UID env variable
 DEBUG = False           # set to True to display error tracebacks in browser, leave False in production
 EMAIL_HOST = ''         # SMTP server for sending emails
 EMAIL_HOST_USER = ''    # email address for the account sending emails

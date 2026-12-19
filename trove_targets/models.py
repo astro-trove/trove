@@ -1,5 +1,6 @@
 from django.db import models
 from tom_targets.models import BaseTarget
+from astropy import units as u
 from astropy.coordinates import SkyCoord
 from healpix_alchemy.constants import HPX
 from django.conf import settings
@@ -26,4 +27,17 @@ class Target(BaseTarget):
         if self.mwebv is None or self.mwebv == 0:
             self.mwebv = settings.DUST_MAP(coord)
             logger.info(f"MW E(B-V) set to {self.mwebv}")
+        distance = distance_from_redshift(self.redshift)
+        if distance is not None:
+            self.distance = distance
         super().save(*args, **kwargs)
+
+
+def distance_from_redshift(redshift):
+    """Luminosity distance in Mpc for a redshift, using the TROVE cosmology.
+
+    Returns None when there is no positive redshift to convert.
+    """
+    if redshift is None or redshift <= 0:
+        return None
+    return float(settings.COSMO.luminosity_distance(redshift).to(u.Mpc).value)

@@ -107,6 +107,12 @@ Candidates for {{ request.GET.nonlocalizedevent|event_id_from_pk }}
       action="{% url 'scoring:dissociate_selected' request.GET.nonlocalizedevent %}">
   {% csrf_token %}
 </form>
+<form id="query-astrocolibri"
+      method="post"
+      action="{% url 'trove_nonlocalizedevents:query-astrocolibri' %}">
+  {% csrf_token %}
+  <input type="hidden" name="nonlocalizedevent" value="{{ request.GET.nonlocalizedevent }}">
+</form>
 <div class="d-flex flex-wrap gap-2">
   <a href="{% url 'scoring:nle_associate_targets_form' request.GET.nonlocalizedevent %}" title="Associate new targets with the event" class="btn btn-success btn-lg">Associate New Targets</a>
   <button type="button" class="btn btn-danger btn-lg"
@@ -114,6 +120,10 @@ Candidates for {{ request.GET.nonlocalizedevent|event_id_from_pk }}
     Dissociate Selected Candidates (<span id="dissociate-selected-count">0</span>)
   </button>
   <a onclick="openSummaryModal()" title="Generate text to report to a GCN" class="btn btn-info btn-lg">Generate GCN</a>
+  <button type="submit" form="query-astrocolibri" class="btn btn-primary btn-lg"
+          title="Ingest candidates, photometry and comments from Astro-COLIBRI (uses one of our daily Astro-COLIBRI API requests)">
+    Query Astro-COLIBRI
+  </button>
 {% endif %}
 </div>
 <br><br>

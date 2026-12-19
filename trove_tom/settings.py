@@ -107,6 +107,7 @@ TASKS = {
             "associate_targets",
             "target_post_save",
             "antares",
+            "astrocolibri",
         ],
     }
 }
@@ -240,6 +241,11 @@ CACHES = {
 # cache keys
 VETTING_COOLDOWN_KEY = "vetting_all_button_cooldown"
 VETTING_COOLDOWN_PERIOD = 7200  # 2 hours in seconds
+ASTROCOLIBRI_COOLDOWN_KEY = "astrocolibri_query_button_cooldown"
+ASTROCOLIBRI_COOLDOWN_PERIOD = 900  # 15 minutes in seconds, per event
+
+# Astro-COLIBRI user ID, used to query follow-up candidates (100 API requests a day per account)
+ASTROCOLIBRI_UID = os.getenv("ASTROCOLIBRI_UID") or globals().get("ASTROCOLIBRI_UID", "")
 
 # TOM Specific configuration
 TARGET_TYPE = "SIDEREAL"

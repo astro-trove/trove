@@ -2,7 +2,7 @@ import time
 
 from django.core.management.base import BaseCommand
 from django.db import connection
-from trove_targets.models import Target
+from trove_targets.models import Target, distance_from_redshift
 from tom_targets.models import BaseTarget
 from trove_targets.alertstream_handlers import vet_or_post_error
 from datetime import datetime, timedelta
@@ -17,6 +17,15 @@ logger = logging.getLogger(__name__)
 new_format = logging.Formatter("[%(asctime)s] %(levelname)s : s%(message)s")
 for handler in logger.handlers:
     handler.setFormatter(new_format)
+
+def update_distances_from_redshift(target_ids):
+    """Set distance from redshift for targets whose redshift was changed in raw SQL"""
+    targets = list(Target.objects.filter(basetarget_ptr_id__in=target_ids, redshift__gt=0))
+    for target in targets:
+        target.distance = distance_from_redshift(target.redshift)
+    Target.objects.bulk_update(targets, ["distance"])
+    return len(targets)
+
 
 class Command(BaseCommand):
     help = ("Updates, merges, and adds targets from the tns_q3c table (maintained outside the TOM Toolkit). \n"+
@@ -298,19 +307,23 @@ class Command(BaseCommand):
             cursor.execute(
                 """
                 -- Step 5: Update the trove_targets_target table with redshift and classifications from TNS
+                -- TNS wins when it has a value, but a missing TNS value never erases one
+                -- that TROVE already has (e.g., from Astro-COLIBRI or entered by a user)
                 WITH mismatched_targets AS (
-                  SELECT DISTINCT tt.basetarget_ptr_id, tns.redshift, tns.objtype
+                  SELECT DISTINCT tt.basetarget_ptr_id, tns.redshift, NULLIF(tns.objtype, '') AS objtype
                   FROM trove_targets_target AS tt
                   INNER JOIN tom_targets_basetarget AS bt
                     ON bt.id = tt.basetarget_ptr_id
                   INNER JOIN tns_q3c AS tns
                     ON tns.name = REGEXP_REPLACE(bt.name, '^[^0-9]*', '')
-                  WHERE tt.redshift IS DISTINCT FROM tns.redshift
-                    OR tt.classification IS DISTINCT FROM tns.objtype
+                  WHERE (tns.redshift IS NOT NULL
+                         AND tt.redshift IS DISTINCT FROM tns.redshift)
+                    OR (NULLIF(tns.objtype, '') IS NOT NULL
+                         AND tt.classification IS DISTINCT FROM tns.objtype)
                 )
                 UPDATE trove_targets_target AS tt
-                SET redshift = mt.redshift,
-                    classification = mt.objtype
+                SET redshift = COALESCE(mt.redshift, tt.redshift),
+                    classification = COALESCE(mt.objtype, tt.classification)
                 FROM mismatched_targets AS mt
                 WHERE tt.basetarget_ptr_id = mt.basetarget_ptr_id
                 RETURNING tt.basetarget_ptr_id;
@@ -321,6 +334,8 @@ class Command(BaseCommand):
         logger.info(
             f"Updated {len(updated_target_ids):d} targets with classifications and/or redshifts from the TNS."
         )
+        # the raw SQL above skips Target.save, so recompute the distances here
+        update_distances_from_redshift(updated_target_ids)
 
         # Finally, we need to insert these into the Trove Target table rather than
         # just the TOM BaseTarget table
