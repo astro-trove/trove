@@ -568,3 +568,61 @@ class TestLightCurveSummary:
         from django.template.loader import render_to_string
         html = render_to_string("tom_targets/partials/light_curve_summary.html", {"rows": []})
         assert html.strip() == ""
+
+
+class TestBabamulCutouts:
+    """Tests for babamul_cutouts in trove_targets/templatetags/target_extras.py (Babamul API mocked)."""
+
+    MODULE = "trove_targets.templatetags.target_extras"
+
+    @staticmethod
+    def make_alert(jd, survey):
+        alert = MagicMock()
+        alert.objectId, alert.candid, alert.drb = "obj1", 123, 0.9
+        cand = alert.candidate
+        cand.jd, cand.ra, cand.dec = jd, 150.0, 30.0001
+        cand.magpsf, cand.sigmapsf, cand.fid, cand.band = 20.1, 0.1, 2, "r"
+        alert.plot_cutouts.side_effect = lambda axes, show: [ax.plot([0, 1]) for ax in axes]
+        return alert
+
+    def run(self, mock_target, get_alerts):
+        from trove_targets.templatetags.target_extras import babamul_cutouts
+        mock_target.type = "SIDEREAL"
+        with patch(f"{self.MODULE}.cache") as cache, \
+                patch(f"{self.MODULE}.babamul.api.get_alerts", side_effect=get_alerts):
+            cache.get.return_value = None
+            return babamul_cutouts(mock_target), cache
+
+    def test_no_alerts_returns_empty_and_caches(self, mock_target):
+        result, cache = self.run(mock_target, lambda survey, **kw: [])
+        assert result == {}
+        cache.set.assert_called_once_with("babamul_cutouts_1", {}, 86400)
+
+    def test_failure_is_skipped_and_not_cached(self, mock_target):
+        def get_alerts(survey, **kw):
+            if survey == "LSST":
+                raise RuntimeError("babamul down")
+            return [self.make_alert(2460000.5, "ZTF")]
+        result, cache = self.run(mock_target, get_alerts)
+        assert list(result) == ["ZTF"]
+        cache.set.assert_not_called()
+
+    def test_latest_alert_used_with_metadata(self, mock_target):
+        old, new = self.make_alert(2460000.5, "LSST"), self.make_alert(2460010.5, "LSST")
+        result, cache = self.run(mock_target, lambda survey, **kw: [old, new] if survey == "LSST" else [])
+        assert list(result) == ["LSST"]
+        new.plot_cutouts.assert_called_once()
+        old.plot_cutouts.assert_not_called()
+        meta = result["LSST"]["meta"]
+        assert meta["Observed (MJD)"] == "60010.00000"
+        assert meta["Band"] == "r"
+        assert meta["Offset from target"] == '0.36"'
+        assert result["LSST"]["png"]
+        cache.set.assert_called_once()
+
+    def test_non_sidereal_skips_query(self, mock_target):
+        from trove_targets.templatetags.target_extras import babamul_cutouts
+        mock_target.type = "NON_SIDEREAL"
+        with patch(f"{self.MODULE}.babamul.api.get_alerts") as get_alerts:
+            assert babamul_cutouts(mock_target) == {}
+            get_alerts.assert_not_called()

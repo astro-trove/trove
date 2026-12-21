@@ -9,6 +9,7 @@
 {# Save the number of photometry points and spectra for later #}
 {% count_phot object as nphot %}
 {% count_spec object as nspec %}
+{% babamul_cutouts object as cutouts %}
 
 {# Count the number of comments for later #}
 {% get_comment_count for object as comment_count %}
@@ -41,6 +42,11 @@
       {% if nspec %}
       <li class="nav-item">
         <a class="nav-link" id="spectroscopy-tab" href="#spectroscopy" role="tab" data-bs-toggle="tab"><h5>Spectroscopy</h5></a>
+      </li>
+      {% endif %}
+      {% if cutouts %}
+      <li class="nav-item">
+        <a class="nav-link" id="cutouts-tab" href="#cutouts" role="tab" data-bs-toggle="tab"><h5>Alert Cutouts</h5></a>
       </li>
       {% endif %}
       {% if request.user.is_superuser %}
@@ -86,6 +92,19 @@
 	  {% get_spectroscopy_data object %}
 	</details>
       </div>
+      {% if cutouts %}
+      <div class="tab-pane" id="cutouts">
+	{% for survey, cutout in cutouts.items %}
+	<h5>Latest {{ survey }} Alert</h5>
+	<img class="img-fluid" src="data:image/png;base64,{{ cutout.png }}" alt="{{ survey }} science, template, and difference cutouts">
+	<table class="table table-sm">
+	  {% for label, value in cutout.meta.items %}
+	  <tr><th>{{ label }}</th><td>{{ value }}</td></tr>
+	  {% endfor %}
+	</table>
+	{% endfor %}
+      </div>
+      {% endif %}
       <div class="tab-pane text-break" id="comments">
 	{% render_comment_list for object %}
 	{% url 'targets:detail' object.id as next %}
