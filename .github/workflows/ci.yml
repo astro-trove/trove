@@ -68,6 +68,7 @@ jobs:
           ANTARES_API_KEY = ""
           ANTARES_API_SECRET = ""
           ANTARES_GROUP_ID = ""
+          BABAMUL_API_TOKEN = ""
           EOF
 
       - name: Install package and dependencies
